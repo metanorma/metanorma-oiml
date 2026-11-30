@@ -44,16 +44,12 @@ module Metanorma
           while (tag_start = xml.index('<', pos))
             out << process(xml.slice(pos...tag_start))
             tag_end = xml.index('>', tag_start)
-            if tag_end
-              out << xml.slice(tag_start..tag_end)
-              pos = tag_end + 1
-            else
-              out << process(xml.slice(tag_start..))
-              pos = xml.length
-            end
+            return out << process(xml.slice(tag_start..)) unless tag_end
+
+            out << xml.slice(tag_start..tag_end)
+            pos = tag_end + 1
           end
-          out << process(xml.slice(pos..)) if pos < xml.length
-          out
+          out << process(xml.slice(pos..))
         end
       end
     end

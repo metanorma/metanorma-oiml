@@ -30,21 +30,16 @@ module Metanorma
 
           # An xref to an unclassified anchor is "other" for OIML (the
           # engine defaults it to "table", the ISO requirement-table case).
+          REQUIREMENT_REF_TYPES = {
+            'clause' => 'sec', 'section' => 'sec', 'table' => 'table',
+            'figure' => 'fig', 'fig' => 'fig', 'fn' => 'fn', 'footnote' => 'fn'
+          }.freeze
+          private_constant :REQUIREMENT_REF_TYPES
+
           def requirement_anchor_ref_type(node, _rid)
-            style =
-              if node.is_a?(Metanorma::Document::Components::Inline::FmtXrefElement)
-                ""
-              else
-                node.style.to_s
-              end
+            style = node.is_a?(Metanorma::Document::Components::Inline::FmtXrefElement) ? '' : node.style.to_s
             style = @mirror_style.to_s if style.empty? && @mirror_style
-            case style
-            when "clause", "section" then "sec"
-            when "table" then "table"
-            when "figure", "fig" then "fig"
-            when "fn", "footnote" then "fn"
-            else "other"
-            end
+            REQUIREMENT_REF_TYPES.fetch(style, 'other')
           end
         end
       end

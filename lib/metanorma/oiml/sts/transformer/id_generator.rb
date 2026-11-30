@@ -32,11 +32,11 @@ module Metanorma
 
           # Annex ids allocate their letter only when the annex is new.
           def id_for_annex(annex, autonum)
-            registered_or_claim(annex, "annex") do
+            registered_or_claim(annex, 'annex') do
               if autonum
                 claim("sec_#{autonum}")
               else
-                letter = alpha_suffix(@annex_count, "A")
+                letter = alpha_suffix(@annex_count, 'A')
                 @annex_count += 1
                 claim("sec_#{letter}")
               end
@@ -66,13 +66,14 @@ module Metanorma
             seen[node] = true
             mark_node_kind(node)
             node.class.attributes.each_key do |attr|
-              value = begin
-                node.public_send(attr)
-              rescue StandardError
-                next
-              end
-              Array(value).each { |child| mark_tables(child, seen) }
+              Array(read_attribute(node, attr)).each { |child| mark_tables(child, seen) }
             end
+          end
+
+          def read_attribute(node, attr)
+            node.public_send(attr)
+          rescue StandardError
+            nil
           end
 
           # Tables and terms are cited by id from anywhere in the body. A
@@ -81,9 +82,9 @@ module Metanorma
           def mark_node_kind(node)
             return unless node.respond_to?(:id) && node.id
 
-            case node.class.name&.split("::")&.last
-            when "TableBlock" then mark_kind(node.id, "table")
-            when "Term", "IsoTerm" then mark_kind(node.id, "clause")
+            case node.class.name&.split('::')&.last
+            when 'TableBlock' then mark_kind(node.id, 'table')
+            when 'Term', 'IsoTerm' then mark_kind(node.id, 'clause')
             end
           end
 

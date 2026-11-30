@@ -18,8 +18,8 @@ module Metanorma
           private
 
           def list(node)
-            tag = ORDERED_LIST_TYPES.include?(node.list_type) ? "ol" : "ul"
-            css = labeled_list?(node) ? "mn-labeled-list" : nil
+            tag = ORDERED_LIST_TYPES.include?(node.list_type) ? 'ol' : 'ul'
+            css = labeled_list?(node) ? 'mn-labeled-list' : nil
             render_element(tag, render_children(node), css: css)
           end
 

@@ -45,12 +45,8 @@ module Metanorma
 
           def caption_text(source_table)
             text = nil
-            if source_table.fmt_name
-              text = RenderedTextExtractor.text_of(source_table.fmt_name)
-            end
-            if (text.nil? || text.empty?) && source_table.name
-              text = RenderedTextExtractor.text_of(source_table.name)
-            end
+            text = RenderedTextExtractor.text_of(source_table.fmt_name) if source_table.fmt_name
+            text = RenderedTextExtractor.text_of(source_table.name) if (text.nil? || text.empty?) && source_table.name
             text
           end
 

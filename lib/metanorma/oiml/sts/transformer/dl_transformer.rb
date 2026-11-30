@@ -29,7 +29,8 @@ module Metanorma
             attrs[:id] = dt.id if dt.class.method_defined?(:id) && dt.id
 
             term_text = Metanorma::Document::Sts::Transformer::RenderedTextExtractor.text_of(dt)
-            term = term_text.nil? || term_text.empty? ? nil : Metanorma::Document::Sts::Transformer::ModelBuilder.term(content: [term_text])
+            builder = Metanorma::Document::Sts::Transformer::ModelBuilder
+            term = builder.term(content: [term_text]) unless term_text.nil? || term_text.empty?
 
             defn = dd ? build_def(dd) : nil
 

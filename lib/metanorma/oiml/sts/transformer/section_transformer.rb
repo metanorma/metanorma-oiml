@@ -17,7 +17,7 @@ module Metanorma
 
             ::Sts::NisoSts::Section.new do |sec|
               sec.id = terms_id if terms_id
-              sec.type = "terms"
+              sec.type = 'terms'
               sec.label = ::Sts::NisoSts::Label.new(content: [autonum]) if autonum
               sec.title = ::Sts::NisoSts::Title.new(content: [title_text]) if title_text && !title_text.empty?
               nested.each { |ts| sec.sec ts }

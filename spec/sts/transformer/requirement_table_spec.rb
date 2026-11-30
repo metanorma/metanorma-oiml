@@ -11,8 +11,8 @@ require 'spec_helper'
 #   (Description / Statement / Measurement target / Verification /
 #   Inheritance / Imported + Classification) per the renderer's
 #   REQ_COMPONENTS inventory; nested tests render after the parent.
-RSpec.describe Metanorma::Oiml::Sts::Transformer::RequirementTransformer do
-  let(:semantic_xml) do
+module OimlRequirementTableFixtures
+  def semantic_xml
     <<~XML
       <metanorma>
         <bibdata>
@@ -41,7 +41,7 @@ RSpec.describe Metanorma::Oiml::Sts::Transformer::RequirementTransformer do
     XML
   end
 
-  let(:presentation_xml) do
+  def presentation_xml
     <<~XML
       <metanorma>
         <bibdata>
@@ -84,83 +84,99 @@ RSpec.describe Metanorma::Oiml::Sts::Transformer::RequirementTransformer do
   def wraps(doc)
     doc.xpath('//body//table-wrap')
   end
+end
 
-  describe 'provision path (sibling presentation XML)' do
-    let(:doc) { Nokogiri::XML(convert_with_presentation(semantic_xml, presentation_xml)) }
+RSpec.describe Metanorma::Oiml::Sts::Transformer::RequirementTransformer, 'provision table content' do
+  include OimlRequirementTableFixtures
 
-    it "maps the provision table 1:1 as the parent's table-wrap" do
-      wrap = wraps(doc).first
-      expect(wrap['id']).to eq('rc-1')
-      expect(wrap['content-type']).to eq('recommendclass')
-      expect(wrap['specific-use']).to eq('modspec')
-      expect(wrap.at('./label').text.strip.tr("\u00A0", ' ')).to eq('Table 5')
-      expect(wrap.at('./caption/title').text.strip.tr("\u00A0", ' ')).to eq('Table 5 — Requirements class 1: Class one')
-    end
+  let(:doc) { Nokogiri::XML(convert_with_presentation(semantic_xml, presentation_xml)) }
 
-    it 'carries the provision rows with bold headers' do
-      wrap = wraps(doc).first
-      ths = wrap.xpath('./table/tbody/tr/th')
-      expect(ths.map(&:text).map(&:strip)).to eq(%w[Identifier Description])
-      expect(ths.first.at('./bold')).not_to be_nil
-      expect(wrap.at('./table/tbody/tr[1]/td/monospace').text).to eq('/req/one')
-      expect(wrap.at('./table/tbody/tr[2]/td').text).to include('Desc rendered.')
-    end
-
-    it 'renders the nested test after the parent table' do
-      ids = wraps(doc).map { |w| w['id'] }
-      expect(ids.first).to eq('rc-1')
-      expect(ids).to include('r-2')
-    end
-
-    it 'turns examples of a nested requirement in a cell into cell examples' do
-      xml = presentation_xml.sub(
-        '<tr><th>Identifier</th>',
-        '<tr><th>Nested</th><td><requirement id="_n1" anchor="n-1" model="ogc">' \
-        '<example id="_nn1"><p id="_np1">Nested example text.</p></example></requirement></td></tr>' \
-        '<tr><th>Identifier</th>'
-      )
-      doc = Nokogiri::XML(convert_with_presentation(semantic_xml, xml))
-      examples = wraps(doc).first.xpath('./table/tbody/tr[1]/td//non-normative-example')
-      expect(examples.map(&:text).join).to include('Nested example text.')
-    end
-
-    it 'keeps the tables XSD-valid' do
-      output = convert_with_presentation(semantic_xml, presentation_xml)
-      expect(output).to include('<table-wrap')
-    end
+  it "maps the provision table 1:1 as the parent's table-wrap" do
+    wrap = wraps(doc).first
+    expect(wrap['id']).to eq('rc-1')
+    expect(wrap['content-type']).to eq('recommendclass')
+    expect(wrap['specific-use']).to eq('modspec')
+    expect(wrap.at('./label').text.strip.tr("\u00A0", ' ')).to eq('Table 5')
+    expect(wrap.at('./caption/title').text.strip.tr("\u00A0", ' ')).to eq('Table 5 — Requirements class 1: Class one')
   end
 
-  describe 'fallback path (no presentation XML)' do
-    let(:doc) { Nokogiri::XML(Metanorma::Oiml::Sts.convert(semantic_xml)) }
+  it 'carries the provision rows with bold headers' do
+    wrap = wraps(doc).first
+    ths = wrap.xpath('./table/tbody/tr/th')
+    expect(ths.map(&:text).map(&:strip)).to eq(%w[Identifier Description])
+    expect(ths.first.at('./bold')).not_to be_nil
+    expect(wrap.at('./table/tbody/tr[1]/td/monospace').text).to eq('/req/one')
+    expect(wrap.at('./table/tbody/tr[2]/td').text).to include('Desc rendered.')
+  end
+end
 
-    it 'synthesizes one table-wrap per requirement, nested tests after the parent' do
-      ids = wraps(doc).map { |w| w['id'] }
-      expect(ids).to eq(%w[rc-1 r-2])
-      expect(wraps(doc).first['content-type']).to eq('recommendclass')
-      expect(wraps(doc).last['content-type']).to eq('recommendtest')
-      expect(wraps(doc).last['specific-use']).to eq('modspec')
-    end
+RSpec.describe Metanorma::Oiml::Sts::Transformer::RequirementTransformer, 'nested provisions and validation' do
+  include OimlRequirementTableFixtures
 
-    it 'labels the table from the requirement type vocabulary' do
-      expect(wraps(doc).first.at('./label').text).to eq('Requirements class /req/one')
-      expect(wraps(doc).last.at('./label').text).to eq('Requirement test /req/one/t1')
-    end
+  let(:doc) { Nokogiri::XML(convert_with_presentation(semantic_xml, presentation_xml)) }
 
-    it 'carries the requirement title as the caption' do
-      expect(wraps(doc).first.at('./caption/title').text).to eq('Class one')
-    end
+  it 'renders the nested test after the parent table' do
+    ids = wraps(doc).map { |w| w['id'] }
+    expect(ids.first).to eq('rc-1')
+    expect(ids).to include('r-2')
+  end
 
-    it 'synthesizes a row per populated component with bold row labels' do
-      labels = wraps(doc).first.xpath('./table/tbody/tr/th/bold').map(&:text)
-      expect(labels).to eq(%w[Description Statement Inheritance Classification])
-    end
+  it 'turns examples of a nested requirement in a cell into cell examples' do
+    xml = presentation_xml.sub(
+      '<tr><th>Identifier</th>',
+      '<tr><th>Nested</th><td><requirement id="_n1" anchor="n-1" model="ogc">' \
+      '<example id="_nn1"><p id="_np1">Nested example text.</p></example></requirement></td></tr>' \
+      '<tr><th>Identifier</th>'
+    )
+    doc = Nokogiri::XML(convert_with_presentation(semantic_xml, xml))
+    examples = wraps(doc).first.xpath('./table/tbody/tr[1]/td//non-normative-example')
+    expect(examples.map(&:text).join).to include('Nested example text.')
+  end
 
-    it 'carries description paragraphs, specification lists, and monospace inheritance' do
-      wrap = wraps(doc).first
-      expect(wrap.at('./table/tbody/tr[1]/td/p').text).to eq('Desc text.')
-      expect(wrap.at("./table/tbody/tr[2]/td/list[@list-type='arabic']")).not_to be_nil
-      expect(wrap.at('./table/tbody/tr[3]/td/monospace').text).to eq('/req/base')
-      expect(wrap.at('./table/tbody/tr[4]/td').text).to eq('target-type register')
-    end
+  it 'keeps the tables XSD-valid' do
+    output = convert_with_presentation(semantic_xml, presentation_xml)
+    expect(output).to include('<table-wrap')
+  end
+end
+
+RSpec.describe Metanorma::Oiml::Sts::Transformer::RequirementTransformer, 'fallback table labels' do
+  include OimlRequirementTableFixtures
+
+  let(:doc) { Nokogiri::XML(Metanorma::Oiml::Sts.convert(semantic_xml)) }
+
+  it 'synthesizes one table-wrap per requirement, nested tests after the parent' do
+    ids = wraps(doc).map { |w| w['id'] }
+    expect(ids).to eq(%w[rc-1 r-2])
+    expect(wraps(doc).first['content-type']).to eq('recommendclass')
+    expect(wraps(doc).last['content-type']).to eq('recommendtest')
+    expect(wraps(doc).last['specific-use']).to eq('modspec')
+  end
+
+  it 'labels the table from the requirement type vocabulary' do
+    expect(wraps(doc).first.at('./label').text).to eq('Requirements class /req/one')
+    expect(wraps(doc).last.at('./label').text).to eq('Requirement test /req/one/t1')
+  end
+end
+
+RSpec.describe Metanorma::Oiml::Sts::Transformer::RequirementTransformer, 'fallback table rows' do
+  include OimlRequirementTableFixtures
+
+  let(:doc) { Nokogiri::XML(Metanorma::Oiml::Sts.convert(semantic_xml)) }
+
+  it 'carries the requirement title as the caption' do
+    expect(wraps(doc).first.at('./caption/title').text).to eq('Class one')
+  end
+
+  it 'synthesizes a row per populated component with bold row labels' do
+    labels = wraps(doc).first.xpath('./table/tbody/tr/th/bold').map(&:text)
+    expect(labels).to eq(%w[Description Statement Inheritance Classification])
+  end
+
+  it 'carries description paragraphs, specification lists, and monospace inheritance' do
+    wrap = wraps(doc).first
+    expect(wrap.at('./table/tbody/tr[1]/td/p').text).to eq('Desc text.')
+    expect(wrap.at("./table/tbody/tr[2]/td/list[@list-type='arabic']")).not_to be_nil
+    expect(wrap.at('./table/tbody/tr[3]/td/monospace').text).to eq('/req/base')
+    expect(wrap.at('./table/tbody/tr[4]/td').text).to eq('target-type register')
   end
 end
