@@ -35,7 +35,7 @@ module Metanorma
 
           def build_custom_meta(source)
             series = source.docidentifier.to_s.match(/OIML\s+([A-Z])\s/) { |m| m[1] }
-            group = ModelBuilder.custom_meta_group(name: "oiml-doc-series", value: series) if series
+            group = ModelBuilder.custom_meta_group(name: 'oiml-doc-series', value: series) if series
             publishers = source.typed_root.publishers
             return group if publishers.size < 2
 
@@ -54,9 +54,9 @@ module Metanorma
 
           def publisher_metadata(source, publisher)
             {
-              "publisher" => source.text_of(Array(publisher.name).first),
-              "publisher-abbr" => publisher.abbreviation,
-              "publisher-logo" => Metanorma::Oiml::Document.publisher_logo(publisher),
+              'publisher' => source.text_of(Array(publisher.name).first),
+              'publisher-abbr' => publisher.abbreviation,
+              'publisher-logo' => Metanorma::Oiml::Document.publisher_logo(publisher)
             }
           end
 

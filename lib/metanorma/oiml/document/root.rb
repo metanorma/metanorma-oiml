@@ -19,7 +19,7 @@ module Metanorma
 
         def publishers
           Array(bibdata&.contributor).filter_map do |contributor|
-            next unless Array(contributor.role).any? { |role| role.type == "publisher" }
+            next unless Array(contributor.role).any? { |role| role.type == 'publisher' }
 
             contributor.organization
           end

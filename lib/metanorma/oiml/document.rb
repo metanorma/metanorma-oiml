@@ -5,8 +5,8 @@ require "metanorma/document"
 # the oiml_document register fallback to resolve during parsing.
 require "metanorma/standoc"
 require "metanorma/iso/document"
-require "base64"
-require "nokogiri"
+require 'base64'
+require 'nokogiri'
 
 module Metanorma
   module Registers
@@ -35,7 +35,7 @@ module Metanorma
         svg = image.at_xpath("./*[local-name()='svg']")
         return "data:image/svg+xml;base64,#{Base64.strict_encode64(svg.to_xml)}" if svg
 
-        image["src"]
+        image['src']
       end
     end
   end

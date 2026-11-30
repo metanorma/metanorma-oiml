@@ -30,10 +30,28 @@ cover_separator_color: "rgba(0,73,150,0.25)"
 publishers:
   - "OIML"
 publisher_name: "OIML"
-logos_light:
-  OIML: "oiml-logo-icon-light.svg"
-logos_dark:
-  OIML: "oiml-logo-icon-dark.svg"
+logos:
+  - publisher: OIML
+    use: cover
+    style: color-light
+    file: oiml-logo-icon-light.svg
+  - publisher: OIML
+    use: cover
+    style: color-dark
+    file: oiml-logo-icon-dark.svg
+logo_slots:
+  - slot: cover
+    use: cover
+    style: color-light
+  - slot: cover
+    use: cover
+    style: color-dark
+  - slot: header
+    use: cover
+    style: color-light
+  - slot: header
+    use: cover
+    style: color-dark
 
 # Doctype labels (OIML uses doc ID prefix to determine type)
 doctype_labels:
