@@ -23,10 +23,7 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  # Shared STS engine; 0.5.17 fixes footnote spacing and xref labels (metanorma-document#202).
-  spec.add_dependency 'metanorma-document', '~> 0.5.17'
-  # Required at load because metanorma/oiml/document.rb falls back to the ISO register.
-  spec.add_dependency 'metanorma-iso', '~> 3.5.33'
+  spec.add_dependency "metanorma-document", "~> 0.5.15" # the shared STS engine (metanorma-iso#1760)
   spec.add_dependency "metanorma-standoc", ">= 3.4.2" # the model tree uses Standoc::Document
   spec.add_dependency "lutaml-model", "~> 0.8.0"
   spec.add_dependency "sts", ">= 0.5.6" # relaxed until glossarist supports 0.6
