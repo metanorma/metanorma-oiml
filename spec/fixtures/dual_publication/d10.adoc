@@ -1,0 +1,18 @@
+= Recalibration intervals
+:docnumber: 10
+:docidentifier: OIML D 10:2022
+:document-class: oiml
+:doctype: international-document
+:docstage: 60
+:docsubstage: 60
+:copyright-year: 2022
+:title-main-en: Recalibration intervals
+:publisher_2: International Laboratory Accreditation Cooperation
+:publisher_abbr_2: ILAC
+:publisher_logo_2: ilac.svg
+:novalid:
+:no-isobib:
+
+== Scope
+
+An example.
