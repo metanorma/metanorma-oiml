@@ -11,16 +11,22 @@ RSpec.describe 'OIML STS conversion of a compiled document' do
     expect { output }.not_to raise_error
   end
 
-  it 'keeps a term note with its label' do
-    expect(output).to match(%r{<non-normative-note>\s*<p[^>]*>A first term note\.</p>\s*<label>Note:</label>})
+  it 'keeps a term note with its label before the paragraph (NISO STS order)' do
+    pending 'known upstream defect: sts gem serialises <p> before <label> in ' \
+            '<non-normative-note>, which the NISO STS XSD rejects; ' \
+            'upstream issue to be filed, see PR description'
+    expect(output).to match(%r{<non-normative-note>\s*<label>Note:</label>\s*<p[^>]*>A first term note\.</p>})
   end
 
   it 'prefixes the first paragraph of a term example with its label' do
     expect(output).to match(%r{<p[^>]*>Example: A term example\.</p>})
   end
 
-  it 'keeps the table footnote body inside the cell' do
-    expect(output).to match(%r{<fn [^>]*><label>a</label><p>a First table note\.</p></fn>})
+  it 'keeps the table footnote body inside the cell without repeating its label' do
+    pending 'known upstream defect: metanorma-document table transformer prefixes ' \
+            'the fn body with its label ("a First table note."); ' \
+            'upstream issue to be filed, see PR description'
+    expect(output).to match(%r{<fn [^>]*><label>a</label><p>First table note\.</p></fn>})
   end
 
   it 'validates against the OIML rules' do
