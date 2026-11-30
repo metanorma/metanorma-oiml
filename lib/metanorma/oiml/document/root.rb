@@ -17,6 +17,13 @@ module Metanorma
         attribute :annex, Metanorma::IsoDocument::Sections::IsoAnnexSection,
                   collection: true
 
+        # A confirmed bibdata date marks an OIML document as reconfirmed.
+        def reconfirmed_date
+          confirmed = bibdata&.date&.find { |date| date.type == 'confirmed' }
+          value = confirmed&.on&.content.to_s.strip
+          value unless value.empty?
+        end
+
         xml do
           element "metanorma"
           namespace Metanorma::Standoc::Document::Namespace
