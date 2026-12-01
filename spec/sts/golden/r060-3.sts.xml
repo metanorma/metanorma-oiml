@@ -2740,7 +2740,7 @@ intervals, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>v<
               </tr>
               <tr>
                 <td>Rated output</td>
-                <td>(<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mrow xref="U_mV.V-1"><mml:mstyle mathvariant="normal"><mml:mi>mV</mml:mi></mml:mstyle><mml:mi>⁢</mml:mi><mml:msup><mml:mstyle mathvariant="normal"><mml:mi>V</mml:mi></mml:mstyle><mml:mrow><mml:mo>−</mml:mo><mml:mn>1</mml:mn></mml:mrow></mml:msup></mml:mrow></mml:mstyle></mml:math></inline-formula> or counts)</td>
+                <td>(<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mrow xref="U_mV.V-1"><mml:mstyle mathvariant="normal"><mml:mi>mV</mml:mi></mml:mstyle><mml:mi rspace="thickmathspace">⁢</mml:mi><mml:msup><mml:mstyle mathvariant="normal"><mml:mi>V</mml:mi></mml:mstyle><mml:mrow><mml:mo>−</mml:mo><mml:mn>1</mml:mn></mml:mrow></mml:msup></mml:mrow></mml:mstyle></mml:math></inline-formula> or counts)</td>
                 <td/>
               </tr>
               <tr>
@@ -3078,11 +3078,11 @@ intervals, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>v<
                 </tr>
                 <tr>
                   <td>Rated output</td>
-                  <td>(<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mrow xref="U_mV.V-1"><mml:mstyle mathvariant="normal"><mml:mi>mV</mml:mi></mml:mstyle><mml:mi>⁢</mml:mi><mml:msup><mml:mstyle mathvariant="normal"><mml:mi>V</mml:mi></mml:mstyle><mml:mrow><mml:mo>−</mml:mo><mml:mn>1</mml:mn></mml:mrow></mml:msup></mml:mrow></mml:mstyle></mml:math></inline-formula> or counts)</td>
+                  <td>(<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mrow xref="U_mV.V-1"><mml:mstyle mathvariant="normal"><mml:mi>mV</mml:mi></mml:mstyle><mml:mi rspace="thickmathspace">⁢</mml:mi><mml:msup><mml:mstyle mathvariant="normal"><mml:mi>V</mml:mi></mml:mstyle><mml:mrow><mml:mo>−</mml:mo><mml:mn>1</mml:mn></mml:mrow></mml:msup></mml:mrow></mml:mstyle></mml:math></inline-formula> or counts)</td>
                   <td/>
                 </tr>
                 <tr>
-                  <td>Input impedance<fn id="_afaa095f-0138-6660-e1f7-305bc526cc98"><label>a</label><p>a mandatory for strain gauge load cells</p></fn></td>
+                  <td>Input impedance<fn id="_afaa095f-0138-6660-e1f7-305bc526cc98"><label>a</label><p>mandatory for strain gauge load cells</p></fn></td>
                   <td>
                     <inline-formula>
                       <mml:math>
@@ -3099,12 +3099,12 @@ intervals, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>v<
                   <td/>
                 </tr>
                 <tr>
-                  <td>Cable connection<fn id="_a98f4035-c4ef-4105-e2c2-52b15381d549"><label>a</label><p>a mandatory for strain gauge load cells</p></fn></td>
+                  <td>Cable connection<fn id="_a98f4035-c4ef-4105-e2c2-52b15381d549"><label>a</label><p>mandatory for strain gauge load cells</p></fn></td>
                   <td/>
                   <td>4-wire / 6-wire</td>
                 </tr>
                 <tr>
-                  <td>Cable length<fn id="_cd518f93-5f79-e6e5-53b8-4e949e19356c"><label>b</label><p>b mandatory for strain gauge load cells with 4-wire connection</p></fn></td>
+                  <td>Cable length<fn id="_cd518f93-5f79-e6e5-53b8-4e949e19356c"><label>b</label><p>mandatory for strain gauge load cells with 4-wire connection</p></fn></td>
                   <td>
                     <inline-formula>
                       <mml:math>
@@ -3374,28 +3374,28 @@ intervals, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>v<
                 </tr>
                 <tr>
                   <td>6.2.2</td>
-                  <td>Minimum dead load, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>min</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula><fn id="_9f8ba82f-2681-a787-1da9-0bbcd7124aca"><label>a</label><p>a in units of (⁢ g , ⁢ kg , ⁢ t)</p></fn></td>
+                  <td>Minimum dead load, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>min</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula><fn id="_9f8ba82f-2681-a787-1da9-0bbcd7124aca"><label>a</label><p>in units of (⁢ g , ⁢ kg , ⁢ t)</p></fn></td>
                   <td/>
                   <td/>
                   <td/>
                 </tr>
                 <tr>
                   <td>6.2.1 / 6.2.2</td>
-                  <td>Maximum capacity, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula><fn id="_ed9b8000-bbc0-4709-951c-d8daccdcb54e"><label>a</label><p>a in units of (⁢ g , ⁢ kg , ⁢ t)</p></fn></td>
+                  <td>Maximum capacity, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula><fn id="_ed9b8000-bbc0-4709-951c-d8daccdcb54e"><label>a</label><p>in units of (⁢ g , ⁢ kg , ⁢ t)</p></fn></td>
                   <td/>
                   <td/>
                   <td/>
                 </tr>
                 <tr>
                   <td>6.2.2</td>
-                  <td>Safe load limit, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>lim</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula><fn id="_c68f23bf-da63-f452-fa7d-8578d6f9c45a"><label>a</label><p>a in units of (⁢ g , ⁢ kg , ⁢ t)</p></fn></td>
+                  <td>Safe load limit, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>lim</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula><fn id="_c68f23bf-da63-f452-fa7d-8578d6f9c45a"><label>a</label><p>in units of (⁢ g , ⁢ kg , ⁢ t)</p></fn></td>
                   <td/>
                   <td/>
                   <td/>
                 </tr>
                 <tr>
                   <td>6.2.2</td>
-                  <td>Minimum load cell verification interval (<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>v</mml:mi><mml:mtext>min</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula>)<fn id="_7bbfbd3f-169e-f02c-0201-0409b738c162"><label>a</label><p>a in units of (⁢ g , ⁢ kg , ⁢ t)</p></fn></td>
+                  <td>Minimum load cell verification interval (<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>v</mml:mi><mml:mtext>min</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula>)<fn id="_7bbfbd3f-169e-f02c-0201-0409b738c162"><label>a</label><p>in units of (⁢ g , ⁢ kg , ⁢ t)</p></fn></td>
                   <td/>
                   <td/>
                   <td/>
@@ -3409,7 +3409,7 @@ intervals, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>v<
                 </tr>
                 <tr>
                   <td>6.2.3, b</td>
-                  <td>Minimum dead load output return DR<fn id="_421cd55f-f104-8397-a0b6-bf02e1692866"><label>a</label><p>a in units of (⁢ g , ⁢ kg , ⁢ t)</p></fn></td>
+                  <td>Minimum dead load output return DR<fn id="_421cd55f-f104-8397-a0b6-bf02e1692866"><label>a</label><p>in units of (⁢ g , ⁢ kg , ⁢ t)</p></fn></td>
                   <td/>
                   <td/>
                   <td/>
@@ -3444,14 +3444,14 @@ intervals, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>v<
                 </tr>
                 <tr>
                   <td>6.2.2, l</td>
-                  <td>Cable connection<fn id="_aa40bdb7-b136-5bb3-0396-8eeb9ec23c69"><label>b</label><p>b e.g. 4-wire / 6-wire cable</p></fn></td>
+                  <td>Cable connection<fn id="_aa40bdb7-b136-5bb3-0396-8eeb9ec23c69"><label>b</label><p>e.g. 4-wire / 6-wire cable</p></fn></td>
                   <td/>
                   <td/>
                   <td/>
                 </tr>
                 <tr>
                   <td>6.2.2, l</td>
-                  <td>Cable length<fn id="_d0691c9c-8c44-12c1-0cd2-2e5229135b52"><label>c</label><p>c mandatory for strain gauge load cells with 4-wire connection</p></fn></td>
+                  <td>Cable length<fn id="_d0691c9c-8c44-12c1-0cd2-2e5229135b52"><label>c</label><p>mandatory for strain gauge load cells with 4-wire connection</p></fn></td>
                   <td/>
                   <td/>
                   <td/>
@@ -3696,7 +3696,7 @@ intervals, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>v<
                   <td/>
                 </tr>
                 <tr>
-                  <td>Cable length<fn id="_c894a9ec-d16e-f5d6-8fc0-3d37134e2430"><label>a</label><p>a mandatory for strain gauge load cells with 4-wire connection</p></fn></td>
+                  <td>Cable length<fn id="_c894a9ec-d16e-f5d6-8fc0-3d37134e2430"><label>a</label><p>mandatory for strain gauge load cells with 4-wire connection</p></fn></td>
                   <td>3.4.2</td>
                   <td/>
                 </tr>
@@ -3943,7 +3943,7 @@ including the level of “risk.” For instance, 95 % or <inline-formula><mml:ma
                   <th>Number / identification</th>
                   <th>Weight
 (<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mo rspace="thickmathspace">⁢</mml:mo><mml:mrow xref="U_NISTu27"><mml:mstyle mathvariant="normal"><mml:mi>g</mml:mi></mml:mstyle></mml:mrow><mml:mo>,</mml:mo><mml:mo rspace="thickmathspace">⁢</mml:mo><mml:mrow xref="U_NISTu2"><mml:mstyle mathvariant="normal"><mml:mi>kg</mml:mi></mml:mstyle></mml:mrow><mml:mo>,</mml:mo><mml:mo rspace="thickmathspace">⁢</mml:mo><mml:mrow xref="U_NISTu88"><mml:mstyle mathvariant="normal"><mml:mi>t</mml:mi></mml:mstyle></mml:mrow></mml:mstyle></mml:math></inline-formula>)</th>
-                  <th>Class / rel. uncertainty (<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>k</mml:mi><mml:mo>=</mml:mo><mml:mn>2</mml:mn></mml:mstyle></mml:math></inline-formula>)<fn id="_0f5ea1ad-3ebc-a644-ba6c-2a1ddb02d803"><label>a</label><p>a according to OIML R 111</p></fn></th>
+                  <th>Class / rel. uncertainty (<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mi>k</mml:mi><mml:mo>=</mml:mo><mml:mn>2</mml:mn></mml:mstyle></mml:math></inline-formula>)<fn id="_0f5ea1ad-3ebc-a644-ba6c-2a1ddb02d803"><label>a</label><p>according to OIML R 111</p></fn></th>
                   <th>Last calibration</th>
                   <th>Recalibration interval</th>
                   <th>Certificate No. / report No.</th>
@@ -4994,7 +4994,7 @@ including the level of “risk.” For instance, 95 % or <inline-formula><mml:ma
                 </tr>
                 <tr>
                   <td>6.2.1</td>
-                  <td>Maximum capacity, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula><fn id="_5448af0d-8ee9-61d6-4422-f8c2538d3c82"><label>a</label><p>a In units of (⁢ g , ⁢ kg , ⁢ t)</p></fn></td>
+                  <td>Maximum capacity, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula><fn id="_5448af0d-8ee9-61d6-4422-f8c2538d3c82"><label>a</label><p>In units of (⁢ g , ⁢ kg , ⁢ t)</p></fn></td>
                   <td/>
                   <td/>
                 </tr>
@@ -11541,7 +11541,7 @@ the five test indications divided by the conversion factor, <inline-formula><mml
           <p id="_557cefa5-2de6-e7dc-651b-913be6426965">R 60-1, 5.7.2.5 R 60-2, 2.10.7.9 R 60-3, 2.2.7</p>
           <p id="_de11ed86-1217-574d-71b7-f330287d1e4f">PASS: ☐ FAIL: ☐</p>
           <p id="_a4c15148-b7d7-9357-9ec8-9ddf14c8ecd9">Frequency range: <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mn>80</mml:mn><mml:mo rspace="thickmathspace">⁢</mml:mo><mml:mrow xref="U_MHz"><mml:mstyle mathvariant="normal"><mml:mi>MHz</mml:mi></mml:mstyle></mml:mrow></mml:mstyle></mml:math></inline-formula><fn id="_e18b0827-968a-699d-6f98-53bc9c1191db"><label>4</label><p>4) The lower limit of frequency of electromagnetic field is 26 MHz for load cells without power lines or I/O ports, and for which the test for conducted electromagnetic field (R 60-2, 2.10.7.10) is not applicable.</p></fn> to <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mn>3 000</mml:mn><mml:mo rspace="thickmathspace">⁢</mml:mo><mml:mrow xref="U_MHz"><mml:mstyle mathvariant="normal"><mml:mi>MHz</mml:mi></mml:mstyle></mml:mrow></mml:mstyle></mml:math></inline-formula></p>
-          <p id="_33e62bd1-54a6-eb6c-defe-de273a6ca01b">Field strength: <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mn>10</mml:mn><mml:mo rspace="thickmathspace">⁢</mml:mo><mml:mrow xref="U_NISTu16.u1e-1/1"><mml:mstyle mathvariant="normal"><mml:mi>V</mml:mi></mml:mstyle><mml:mi>⁢</mml:mi><mml:msup><mml:mstyle mathvariant="normal"><mml:mi>m</mml:mi></mml:mstyle><mml:mrow><mml:mo>−</mml:mo><mml:mn>1</mml:mn></mml:mrow></mml:msup></mml:mrow></mml:mstyle></mml:math></inline-formula></p>
+          <p id="_33e62bd1-54a6-eb6c-defe-de273a6ca01b">Field strength: <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mn>10</mml:mn><mml:mo rspace="thickmathspace">⁢</mml:mo><mml:mrow xref="U_NISTu16.u1e-1/1"><mml:mstyle mathvariant="normal"><mml:mi>V</mml:mi></mml:mstyle><mml:mi rspace="thickmathspace">⁢</mml:mi><mml:msup><mml:mstyle mathvariant="normal"><mml:mi>m</mml:mi></mml:mstyle><mml:mrow><mml:mo>−</mml:mo><mml:mn>1</mml:mn></mml:mrow></mml:msup></mml:mrow></mml:mstyle></mml:math></inline-formula></p>
           <p id="_d1505fdb-77d2-2315-a242-bf2fb94ccb98">Modulation: 80 % AM, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mn>1</mml:mn><mml:mo rspace="thickmathspace">⁢</mml:mo><mml:mrow xref="U_kHz"><mml:mstyle mathvariant="normal"><mml:mi>kHz</mml:mi></mml:mstyle></mml:mrow></mml:mstyle></mml:math></inline-formula> sine wave</p>
           <p id="_a3ab07ef-c816-760a-d82a-a7024f64279e">Remarks:</p>
           <table-wrap id="table-6.17">
