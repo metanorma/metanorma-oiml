@@ -23,9 +23,6 @@ RSpec.describe 'OIML STS conversion of a compiled document' do
   end
 
   it 'keeps the table footnote body inside the cell without repeating its label' do
-    pending 'known upstream defect: metanorma-document table transformer prefixes ' \
-            'the fn body with its label ("a First table note."); ' \
-            'upstream issue to be filed, see PR description'
     expect(output).to match(%r{<fn [^>]*><label>a</label><p>First table note\.</p></fn>})
   end
 
