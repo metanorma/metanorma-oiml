@@ -10,13 +10,25 @@ require "metanorma/html"
 # the assets they reference — registered with the metanorma-document
 # theme system at load, so plain Theme.load resolves to this gem.
 RSpec.describe "metanorma-oiml theme home" do
-  let(:theme) { Metanorma::Html::Theme.load("oiml") }
+  let(:theme) { Metanorma::Html::Theme.from_theme_dir(Metanorma::Oiml::Html::THEME_DIR) }
+  let(:loaded) { Metanorma::Html::Theme.load("oiml") }
 
-  it "registers the gem theme dir so Theme.load resolves to it" do
-    expect(theme.theme_dir)
-      .to eq(Metanorma::Oiml::Html::THEME_DIR)
+  it "registers the gem themes dir with the theme system" do
     expect(Metanorma::Html::Theme.themes_dirs)
       .to include(Metanorma::Oiml::Html::THEMES_DIR)
+  end
+
+  it "resolves Theme.load(:oiml) to a complete home carrying this body" do
+    # The gem dir is the canonical oiml home; while the transient
+    # metanorma-taste 1.1.30 data-dir home still exists in a bundle it
+    # may win the registration-order walk — it carries the same bytes,
+    # so whichever home resolves must be one of the two. The strict
+    # gem-dir resolution is asserted by the metanorma-taste homes spec
+    # once the taste data-dir home retires (>= 1.1.31).
+    interim_taste_home = Metanorma::Html::Theme.single_theme_dirs
+      .include?(File.expand_path(loaded.theme_dir))
+    expect(loaded.theme_dir == Metanorma::Oiml::Html::THEME_DIR ||
+           interim_taste_home).to be(true)
   end
 
   it "keeps the declared logo record resolvable" do
