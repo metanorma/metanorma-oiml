@@ -587,7 +587,7 @@
                               <mml:mstyle mathvariant="normal">
                                 <mml:mi>mV</mml:mi>
                               </mml:mstyle>
-                              <mml:mi>⁢</mml:mi>
+                              <mml:mi rspace="thickmathspace">⁢</mml:mi>
                               <mml:msup>
                                 <mml:mstyle mathvariant="normal">
                                   <mml:mi>V</mml:mi>
@@ -847,7 +847,7 @@
                               <mml:mstyle mathvariant="normal">
                                 <mml:mi>mV</mml:mi>
                               </mml:mstyle>
-                              <mml:mi>⁢</mml:mi>
+                              <mml:mi rspace="thickmathspace">⁢</mml:mi>
                               <mml:msup>
                                 <mml:mstyle mathvariant="normal">
                                   <mml:mi>V</mml:mi>
@@ -1225,7 +1225,7 @@ repeatability and creep in the temperature range of <inline-formula><mml:math><m
                               <mml:mstyle mathvariant="normal">
                                 <mml:mi>mV</mml:mi>
                               </mml:mstyle>
-                              <mml:mi>⁢</mml:mi>
+                              <mml:mi rspace="thickmathspace">⁢</mml:mi>
                               <mml:msup>
                                 <mml:mstyle mathvariant="normal">
                                   <mml:mi>V</mml:mi>
