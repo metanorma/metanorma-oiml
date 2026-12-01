@@ -7,37 +7,53 @@ module Metanorma
       # section classes the parent renderer already registers — only
       # the root itself needs dispatch (exact-class, OGC pattern).
       class Renderer < Metanorma::Iso::Html::Renderer
-        THEME_DIR = File.expand_path('../../../../data/themes/oiml', __dir__)
+        @theme_dir = THEME_DIR
 
         register_render 'Metanorma::Oiml::Document::Root', :render_document
 
         def resolve_theme
           return load_theme_override(@theme_override) if @theme_override
-          return legacy_oiml_theme unless respond_to?(:publisher_logo_spans, true)
 
-          Metanorma::Html::Theme.from_theme_dir(THEME_DIR)
+          legacy = !respond_to?(:publisher_logo_spans, true)
+          return standalone_oiml_theme(legacy) if legacy || !self.class.respond_to?(:theme_dir)
+
+          super
         end
 
         def publisher_logos_html(doc)
           logos = if respond_to?(:publisher_logo_spans, true)
                     publisher_logo_spans(slot: 'cover', height: 48, span_class: 'cover-logo')
                   else
-                    Array(super)
+                    legacy_cover_logos
                   end
           logos + doc.publishers.drop(1).map { |publisher| copublisher_logo_html(publisher) }
         end
 
         private
 
-        def legacy_oiml_theme
+        # Older ISO releases ship a parent theme in the old logo format.
+        def standalone_oiml_theme(legacy)
           path = File.join(THEME_DIR, 'theme.yaml')
           config = YAML.safe_load_file(path)
+          config.delete('extends')
+          apply_legacy_logos(config) if legacy
+          Metanorma::Html::Theme.validate_config!(config, path)
+          Metanorma::Html::Theme.from_yaml(config.to_yaml).tap { |theme| theme.theme_dir = THEME_DIR }
+        end
+
+        def apply_legacy_logos(config)
           records = config.delete('logos')
           config.delete('logo_slots')
           config['logos_light'] = legacy_logo_map(records, 'color-light')
           config['logos_dark'] = legacy_logo_map(records, 'color-dark')
-          Metanorma::Html::Theme.validate_config!(config, path)
-          Metanorma::Html::Theme.from_yaml(config.to_yaml).tap { |theme| theme.theme_dir = THEME_DIR }
+        end
+
+        def legacy_cover_logos
+          { 'light' => theme.logos_light, 'dark' => theme.logos_dark }.filter_map do |style, logos|
+            filename = logos['OIML']
+            svg = load_logo_svg(filename, height: 48) if filename
+            %(<span class="cover-logo cover-logo-#{style}">#{svg}</span>) if svg
+          end
         end
 
         def legacy_logo_map(records, style)
