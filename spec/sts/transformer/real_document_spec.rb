@@ -29,7 +29,10 @@ RSpec.describe 'OIML STS conversion of a compiled document' do
     expect(output).to match(%r{<fn [^>]*><label>a</label><p>First table note\.</p></fn>})
   end
 
-  it 'validates against the OIML rules' do
+  # Checks the OIML rules only (Schematron + model rules). It does not
+  # validate against the NISO STS XSD, which the note-label defect above
+  # still fails.
+  it 'passes the OIML rules (not an XSD validity check)' do
     expect(Metanorma::Oiml::Sts.validate(output).errors).to be_empty
   end
 end
