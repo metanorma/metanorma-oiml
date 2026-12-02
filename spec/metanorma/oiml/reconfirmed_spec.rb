@@ -25,10 +25,7 @@ RSpec.describe 'Reconfirmed OIML documents' do # rubocop:disable Metrics/BlockLe
 
   def document_html(xml)
     doc = Metanorma::Oiml::Document::Root.from_xml(xml)
-    renderer = Metanorma::Oiml::Html::Renderer.new
-    # The bundled ISO logo adapter targets an older theme API.
-    allow(renderer).to receive(:publisher_logos_html).and_return([])
-    renderer.generate_full_document(doc, theme: Metanorma::Html::Theme.new)
+    Metanorma::Oiml::Html::Renderer.new.generate_full_document(doc)
   end
 
   it 'reads confirmation from bibdata and preserves its date precision' do
