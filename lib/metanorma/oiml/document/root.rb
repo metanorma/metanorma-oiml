@@ -17,6 +17,14 @@ module Metanorma
         attribute :annex, Metanorma::IsoDocument::Sections::IsoAnnexSection,
                   collection: true
 
+        def publishers
+          Array(bibdata&.contributor).filter_map do |contributor|
+            next unless Array(contributor.role).any? { |role| role.type == 'publisher' }
+
+            contributor.organization
+          end
+        end
+
         xml do
           element "metanorma"
           namespace Metanorma::Standoc::Document::Namespace

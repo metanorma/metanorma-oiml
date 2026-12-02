@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "metanorma/iso/html"
+require 'metanorma/oiml/document'
 
 module Metanorma
   module Oiml
