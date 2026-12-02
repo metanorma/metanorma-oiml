@@ -16,6 +16,14 @@ module Metanorma
           logos + doc.publishers.drop(1).map { |publisher| copublisher_logo_html(publisher) }
         end
 
+        def render_coverpage(doc)
+          cover = super
+          date = doc.reconfirmed_date
+          return cover unless date
+
+          "#{cover}<p class=\"reconfirmed\">Reconfirmed #{escape_html(date)}</p>"
+        end
+
         private
 
         def copublisher_logo_html(publisher)
