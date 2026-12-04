@@ -25,7 +25,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "metanorma-document", "~> 0.5.17" # the shared STS engine; 0.5.17 = fn-spacing + xref-label fixes (metanorma-document#202)
   spec.add_dependency "metanorma-iso", "~> 3.5.33" # required at load: the OIML document register falls back to the ISO register (metanorma/oiml/document.rb); 3.5.33 = the tested fixed line
-  spec.add_dependency "metanorma-standoc", ">= 3.4.2" # the model tree uses Standoc::Document
+  spec.add_dependency "metanorma-standoc", "~> 3.5.42"
   spec.add_dependency "lutaml-model", "~> 0.8.0"
   spec.add_dependency "sts", ">= 0.5.6" # relaxed until glossarist supports 0.6
   spec.add_dependency "mml", "~> 2.3"
