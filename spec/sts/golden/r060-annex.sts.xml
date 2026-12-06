@@ -1910,7 +1910,7 @@ number of load cell verification intervals, <inline-formula><mml:math><mml:mstyl
 <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula>. The capacities, <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula>, overlap between the groups according to the following example:</p>
           <sec id="sec-D.2.1">
             <label>D.2.1</label>
-            <title>Summarise and sort the load cells with respect to  [#&lt;Metanorma::Document::Components::Inline::AsciimathElement @text=E {max}, @  mutated after parse  =true&gt;]  and accuracy as follows:</title>
+            <title>Summarise and sort the load cells with respect to  E {max}  and accuracy as follows:</title>
             <table-wrap id="_4494da85-2443-bfad-5836-2ae53a1efccb">
               <table>
                 <tbody>
