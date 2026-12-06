@@ -1065,13 +1065,13 @@ the maximum measuring range <inline-formula><mml:math><mml:mstyle displaystyle="
         <title>Measuring ranges</title>
         <sec id="_c264459b-f414-f716-3576-f347e3ca4075">
           <label>5.2.1</label>
-          <title>Minimum load of the measuring range ( [#&lt;Metanorma::Document::Components::Inline::AsciimathElement @text=D {min}, @  mutated after parse  =true&gt;] ) (see 3.5.12 )</title>
+          <title>Minimum load of the measuring range ( D {min} ) (see 3.5.12 )</title>
           <p id="_fcf0fc1a-267e-da2f-1dcb-84396480199d">The value of the smallest load applied to a load cell during test which is expressed
 in units of mass shall not be less than <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>min</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula> (see <xref ref-type="sec" rid="sec_3.5.9">3.5.9</xref>).</p>
         </sec>
         <sec id="_b69b7b25-1638-b98b-22b9-1dd0ba75b9d9">
           <label>5.2.2</label>
-          <title>Maximum load of the measuring range ( [#&lt;Metanorma::Document::Components::Inline::AsciimathElement @text=D {max}, @  mutated after parse  =true&gt;] ) (see 3.5.6 )</title>
+          <title>Maximum load of the measuring range ( D {max} ) (see 3.5.6 )</title>
           <p id="_43b84737-8ed9-69e1-a300-64b75668f97a">The value of the largest load applied to a load cell during test which is expressed
 in units of mass shall not be greater than <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula> (see <xref ref-type="sec" rid="sec_3.5.5">3.5.5</xref>).</p>
         </sec>
