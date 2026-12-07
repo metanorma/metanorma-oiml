@@ -38,18 +38,6 @@ module Metanorma
             number && !number.to_s.empty? ? "Example #{number}" : nil
           end
 
-          # SourcecodeBlock stores its text in body.content (the bare
-          # `content` attribute is nil for parsed documents). The body's
-          # content is markup-encoded by the model's roundtrip contract;
-          # decoded_content (metanorma-document >= 0.3.1) unwraps it —
-          # with a local decode as the fallback for older releases.
-          def transform_preformat(source_code)
-            text = preformat_text(source_code)
-            return nil if text.nil? || text.empty?
-
-            ::Sts::NisoSts::Preformat.new(content: [text])
-          end
-
           private
 
           def example?(source_note)
