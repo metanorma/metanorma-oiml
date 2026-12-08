@@ -14,8 +14,8 @@ module Metanorma
       # The flavor's full theme directory: theme.yaml, assets/ and
       # templates/ under themes/oiml/ (metanorma-document#219: the
       # engine goes asset-free; the flavor gem is the asset home).
-      THEMES_DIR = File.expand_path('themes', __dir__).freeze
-      THEME_DIR = File.join(THEMES_DIR, 'oiml').freeze
+      THEMES_DIR = File.expand_path("themes", __dir__).freeze
+      THEME_DIR = File.join(THEMES_DIR, "oiml").freeze
 
       # The OIML flavor owns its presentation theme: register it so
       # metanorma-document resolves Theme.load(:oiml) to this gem's
