@@ -22,13 +22,14 @@ RSpec.describe "STS golden parity" do
     end
   end
 
-  it 'records the integration engine structure in the r060-2 golden', :aggregate_failures do
-    golden = Nokogiri::XML(File.read('spec/sts/golden/r060-2.sts.xml'))
+  it 'produces the integration engine structure for r060-2', :aggregate_failures do
+    input = YAML.safe_load_file('spec/sts/golden/manifest.yml').fetch('r060-2')
+    xml = Nokogiri::XML(Metanorma::Oiml::Sts.convert(File.read(input)))
     namespaces = { 'xlink' => 'http://www.w3.org/1999/xlink' }
 
-    expect(golden.at_xpath('//sec[@id="sec-2.1"]/@sec-type')&.value).to eq('scope')
-    expect(golden.at_xpath('//fig[@id="fig_1"]/graphic/@xlink:href', namespaces)&.value)
+    expect(xml.at_xpath('//sec[@id="sec-2.1"]/@sec-type')&.value).to eq('scope')
+    expect(xml.at_xpath('//fig[@id="fig_1"]/graphic/@xlink:href', namespaces)&.value)
       .to eq('images/figure-1.svg')
-    expect(golden.at_xpath('//list-item[@id]')).not_to be_nil
+    expect(xml.at_xpath('//list-item[@id]')).not_to be_nil
   end
 end
