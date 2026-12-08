@@ -12,4 +12,4 @@ require "metanorma/oiml/sts"
 # (lib/metanorma/oiml/themes/oiml/) with the metanorma-document theme
 # system at load, so Theme.load(:oiml) resolves to this gem wherever
 # the gem is required (iho/cc pattern).
-require 'metanorma/oiml/html'
+require "metanorma/oiml/html"

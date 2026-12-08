@@ -8,7 +8,6 @@
 #
 # Re-capture with: bundle exec rake sts:golden:capture
 require "yaml"
-require 'nokogiri'
 
 RSpec.describe "STS golden parity" do
   manifest = YAML.safe_load_file("spec/sts/golden/manifest.yml")
