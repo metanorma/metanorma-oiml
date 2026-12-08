@@ -23,6 +23,26 @@ module Metanorma
               nested.each { |ts| sec.sec ts }
             end
           end
+
+          private
+
+          # The asciimath attribute is a typed Asciiml, a string, or a
+          # list of inline elements carrying the tokens; a model object
+          # stringified with to_s would put its inspect on the wire
+          def asciimath_value(asciiml)
+            return nil unless asciiml
+
+            case asciiml
+            when Metanorma::Document::Components::TextElements::Asciiml
+              asciiml.value
+            when String
+              asciiml
+            when Array
+              asciiml.filter_map { |item| asciimath_value(item) }.join
+            when Metanorma::Document::Components::Inline::AsciimathElement
+              asciiml.text
+            end
+          end
         end
       end
     end

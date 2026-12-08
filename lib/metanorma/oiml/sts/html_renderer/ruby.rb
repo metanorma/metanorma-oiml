@@ -17,6 +17,16 @@ module Metanorma
 
           private
 
+          def meta(node)
+            header = super
+            return header unless node.is_a?(::Sts::NisoSts::MetadataStd)
+
+            date = node.release_date&.find { |entry| entry.std_type == 'reconfirmed' }
+            return header unless date
+
+            "#{header}<p class=\"reconfirmed\">Reconfirmed #{escape(date.iso_8601_date)}</p>"
+          end
+
           def list(node)
             tag = ORDERED_LIST_TYPES.include?(node.list_type) ? 'ol' : 'ul'
             css = labeled_list?(node) ? 'mn-labeled-list' : nil

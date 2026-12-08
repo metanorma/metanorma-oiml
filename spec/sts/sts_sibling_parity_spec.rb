@@ -46,6 +46,11 @@ RSpec.describe StsSiblingParity do # rubocop:disable RSpec/MultipleMemoizedHelpe
     expect(described_class.manifest(sibling_root)).to eq(expected)
   end
 
+  it 'excludes release metadata from the generated parity manifest' do
+    expect(expected).not_to have_key('version.rb')
+    expect(described_class.digests(root, own)).not_to have_key('version.rb')
+  end
+
   describe ".normalise" do # rubocop:disable RSpec/MultipleMemoizedHelpers
     it "collapses flavour names symmetrically" do
       oiml = described_class.normalise("module Oiml; oiml OIML; end")

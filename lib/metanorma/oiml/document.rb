@@ -5,6 +5,8 @@ require "metanorma/document"
 # the oiml_document register fallback to resolve during parsing.
 require "metanorma/standoc"
 require "metanorma/iso/document"
+require 'base64'
+require 'nokogiri'
 
 module Metanorma
   module Registers
@@ -22,6 +24,19 @@ module Metanorma
   module Oiml
     module Document
       autoload :Root, "#{__dir__}/document/root"
+
+      def self.publisher_logo(publisher)
+        content = Array(publisher.logo).first&.content
+        return if content.to_s.empty?
+
+        image = Nokogiri::XML.fragment(content).at_xpath("./*[local-name()='image']")
+        return unless image
+
+        svg = image.at_xpath("./*[local-name()='svg']")
+        return "data:image/svg+xml;base64,#{Base64.strict_encode64(svg.to_xml)}" if svg
+
+        image['src']
+      end
     end
   end
 end

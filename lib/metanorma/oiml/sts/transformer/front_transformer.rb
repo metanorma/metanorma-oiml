@@ -6,6 +6,8 @@ module Metanorma
         class FrontTransformer < Metanorma::Document::Sts::Transformer::FrontTransformer
           def transform(source)
             std_meta = build_std_meta(source)
+            date = source.typed_root.reconfirmed_date
+            std_meta.release_date = [reconfirmation(date)] if date
             ModelBuilder.front(std_meta: std_meta)
           end
 
@@ -18,6 +20,12 @@ module Metanorma
           end
 
           private
+
+          def reconfirmation(date)
+            ::Sts::NisoSts::ReleaseDate.new(
+              std_type: 'reconfirmed', iso_8601_date: date, content: [date]
+            )
+          end
 
           def build_std_meta(source)
             title = source.formatted_title || source.title(type: "main") || source.title
@@ -35,8 +43,29 @@ module Metanorma
 
           def build_custom_meta(source)
             series = source.docidentifier.to_s.match(/OIML\s+([A-Z])\s/) { |m| m[1] }
-            return nil unless series
-            ModelBuilder.custom_meta_group(name: "oiml-doc-series", value: series)
+            group = ModelBuilder.custom_meta_group(name: 'oiml-doc-series', value: series) if series
+            publishers = source.typed_root.publishers
+            return group if publishers.size < 2
+
+            group ||= ::Sts::NisoSts::CustomMetaGroup.new(custom_meta: [])
+            publishers.each_with_index do |publisher, index|
+              publisher_metadata(source, publisher).each do |field, value|
+                next if value.to_s.empty?
+
+                group.custom_meta << ::Sts::NisoSts::CustomMeta.new(
+                  meta_name: "#{field}-#{index + 1}", meta_value: value
+                )
+              end
+            end
+            group
+          end
+
+          def publisher_metadata(source, publisher)
+            {
+              'publisher' => source.text_of(Array(publisher.name).first),
+              'publisher-abbr' => publisher.abbreviation,
+              'publisher-logo' => Metanorma::Oiml::Document.publisher_logo(publisher)
+            }
           end
 
           def build_boilerplate(source)

@@ -1,0 +1,24 @@
+<metanorma xmlns="https://www.metanorma.org/ns/standoc" flavor="oiml" type="presentation">
+  <bibdata type="standard">
+    <title type="main" language="en">Recalibration intervals</title>
+    <docidentifier>OIML D 10:2022</docidentifier>
+    <contributor>
+      <role type="publisher"/>
+      <organization><name>International Organization of Legal Metrology</name><abbreviation>OIML</abbreviation></organization>
+    </contributor>
+    <contributor>
+      <role type="author"/>
+      <organization><name>Working group</name></organization>
+    </contributor>
+    <contributor>
+      <role type="publisher"/>
+      <organization>
+        <name>International Laboratory Accreditation Cooperation</name>
+        <abbreviation>ILAC</abbreviation>
+        <logo><image src="ilac.svg" mimetype="image/svg+xml"><svg xmlns="http://www.w3.org/2000/svg"><text>ILAC</text></svg></image></logo>
+      </organization>
+    </contributor>
+    <language>en</language>
+  </bibdata>
+  <sections><clause id="scope"><title>Scope</title><p>Example text.</p></clause></sections>
+</metanorma>
