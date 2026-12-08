@@ -6,6 +6,8 @@ module Metanorma
         class FrontTransformer < Metanorma::Document::Sts::Transformer::FrontTransformer
           def transform(source)
             std_meta = build_std_meta(source)
+            date = source.typed_root.reconfirmed_date
+            std_meta.release_date = [reconfirmation(date)] if date
             ModelBuilder.front(std_meta: std_meta)
           end
 
@@ -18,6 +20,12 @@ module Metanorma
           end
 
           private
+
+          def reconfirmation(date)
+            ::Sts::NisoSts::ReleaseDate.new(
+              std_type: 'reconfirmed', iso_8601_date: date, content: [date]
+            )
+          end
 
           def build_std_meta(source)
             title = source.formatted_title || source.title(type: "main") || source.title

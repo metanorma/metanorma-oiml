@@ -32,7 +32,7 @@ files:
     oiml: bb93fe179b014bfa87d29f5a186136a8d966e6bcccce8b21bff7ff4082cff2f0
     iso: bb93fe179b014bfa87d29f5a186136a8d966e6bcccce8b21bff7ff4082cff2f0
   html_renderer/ruby.rb:
-    oiml: 187d6f7151dc14df12402b2f84bdbf544877eaed2fe1b1aa66361d8f54697ad2
+    oiml: 25679ed1597855e4c4d56217eed42256d8b2e6ce52a07d5ff69d29a810a238c3
     iso: 13bc84f22919e788b3010b0fa7f42a2d01c55947386ec143377471d547089222
   html_renderer/templates/_element.html.liquid:
     oiml: ce2508dd8dd74f9084a9c0917577722a509041a0029ea0045218d269849e718b
@@ -119,7 +119,7 @@ files:
     oiml: ea4f663487b0b8e58ab821e5ba55276f485c396a8b8f76d4d29fea846d8d1436
     iso: d3db4b26afd40337ea17958b09ba87102deb8445b42cf79305fefe06f0b085c0
   transformer/front_transformer.rb:
-    oiml: ee0848b9a96a6d5cd5454536afe39d08fa22e41abd19c6a8601c93572dd1e185
+    oiml: 2631b1c5d10fa0cc243589117bb2b4582cebe185581508bde53ab3e5e9afc6c9
     iso: e419ddfcec7a9cb6b61b9c56bf527e2d3b3c1a432ff6f7d983a2ce150cdda0ab
   transformer/id_generator.rb:
     oiml: e6a254295c2abc5c925d8b1eaed518e6c3e01c98a4d21e9535014c1ca3a55641
