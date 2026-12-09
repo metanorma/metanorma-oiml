@@ -11,7 +11,7 @@ gem "isodoc", "~> 3.7.46"
 # 0.8.213 drops the element_order of plan-hydrated content-bearing
 # models (an STS xref loses its text): held at the last good release
 # until lutaml-model#1369 ships.
-gem "lutaml-model", "0.8.212"
+gem "lutaml", "~> 0.12.0"
 
 group :development do
   gem "pry"
