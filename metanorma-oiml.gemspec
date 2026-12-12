@@ -25,7 +25,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "metanorma-document", "~> 0.5.17"
   spec.add_dependency "metanorma-iso", "~> 3.5.33"
-  spec.add_dependency "metanorma-standoc", "~> 3.5.48"
+  spec.add_dependency "metanorma", "~> 3.0"
   spec.add_dependency "lutaml", "~> 0.12.0"
   spec.add_dependency "sts", ">= 0.5.6"
   spec.add_dependency "mml", "~> 2.3"
