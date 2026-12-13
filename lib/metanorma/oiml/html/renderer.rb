@@ -16,12 +16,24 @@ module Metanorma
           logos + doc.publishers.drop(1).map { |publisher| copublisher_logo_html(publisher) }
         end
 
-        def render_coverpage(doc)
-          cover = super
-          date = doc.reconfirmed_date
-          return cover unless date
+        # The theme's cover template renders through the shared front
+        # matter, which carries no publisher logos of its own: the logo
+        # spans (and the copublisher's) ride in as an assign, or the cover
+        # shows none.
+        def front_matter_assigns(doc)
+          super.merge('publisher_logos' => publisher_logos_html(doc),
+                      'reconfirmed_html' => reconfirmed_html(doc))
+        end
 
-          "#{cover}<p class=\"reconfirmed\">Reconfirmed #{escape_html(date)}</p>"
+        def render_coverpage(doc)
+          "#{super}#{reconfirmed_html(doc)}"
+        end
+
+        def reconfirmed_html(doc)
+          date = doc.reconfirmed_date
+          return unless date
+
+          %(<p class="reconfirmed">Reconfirmed #{escape_html(date)}</p>)
         end
 
         private

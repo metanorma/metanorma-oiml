@@ -134,12 +134,16 @@ module Metanorma
             copyright_year
           end
 
+          # The ISO reader this tree reads declares the foreword as a
+          # collection; the block dispatch needs the section itself. Handed
+          # the raw Array it found no attribute registry and the foreword
+          # rendered empty (metanorma-document#352).
           def foreword
-            typed_root.preface&.foreword
+            Array(typed_root.preface&.foreword).first
           end
 
           def introduction
-            typed_root.preface&.introduction
+            Array(typed_root.preface&.introduction).first
           end
 
           # Top-level sections of every kind — <clause>, <terms>,
