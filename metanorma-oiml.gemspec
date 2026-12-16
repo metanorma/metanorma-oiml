@@ -32,6 +32,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency "lutaml", "~> 0.12.0"
   spec.add_dependency "sts", ">= 0.5.6"
   spec.add_dependency "mml", "~> 2.3"
-  spec.add_dependency "moxml", "~> 0.6.0"
+  spec.add_dependency "moxml", "~> 0.6.55"
   spec.add_dependency "thor", ">= 1.2"
 end
