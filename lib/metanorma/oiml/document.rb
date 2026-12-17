@@ -47,10 +47,10 @@ require "metanorma-core"
 
 # The :oiml flavor-table entry: the OIML flavor's own module namespace
 # (Metanorma::Oiml::Document::Root, Metanorma::Oiml::Html::Renderer),
-# over the iso base (the OIML processor is the ISO one). The taste
-# (metanorma-taste data/oiml) remains the document-attribute and
-# boilerplate overlay; this entry supersedes the taste-registered
-# placeholder once the gem loads.
+# over the iso base (the OIML processor is the ISO one). The flavor's
+# taste configuration (config.yaml beside this file) carries the
+# document-attribute and boilerplate overlay and is registered with
+# Metanorma::TasteRegister below.
 Metanorma::Core::Flavors.register(
   Metanorma::Core::Flavor.new(
     name: :oiml,
@@ -65,3 +65,14 @@ Metanorma::Core::Flavors.register(
     html_engine: :document,
   ),
 )
+
+# The OIML flavor's own taste configuration (config.yaml beside this
+# file): document-attribute overrides, doctypes, fonts and the oimlsts
+# transformer hook. Registered with metanorma-taste at load — the data
+# lives in this gem, not in metanorma-taste.
+begin
+  require "metanorma-taste"
+  Metanorma::TasteRegister.register_taste_directory(__dir__)
+rescue LoadError
+  # metanorma-taste unavailable; the flavor-table entry still stands
+end
