@@ -43,8 +43,25 @@ end
 
 Metanorma::Registers::Setup.setup_oiml_register
 
-# The flavor-table entry for :oiml is owned by the oiml taste
-# (metanorma-taste, base-flavor: iso). Registering a bare entry here as
-# well made Core::Flavors.find(:oiml) resolve to it once this gem loads
-# (the table walks reverse order), which broke the taste's
-# base-flavor resolution and fatal-aborted compiles of the taste.
+require "metanorma-core"
+
+# The :oiml flavor-table entry: the OIML flavor's own module namespace
+# (Metanorma::Oiml::Document::Root, Metanorma::Oiml::Html::Renderer),
+# over the iso base (the OIML processor is the ISO one). The taste
+# (metanorma-taste data/oiml) remains the document-attribute and
+# boilerplate overlay; this entry supersedes the taste-registered
+# placeholder once the gem loads.
+Metanorma::Core::Flavors.register(
+  Metanorma::Core::Flavor.new(
+    name: :oiml,
+    gem: "metanorma-oiml",
+    base_flavor: :iso,
+    model_root: Metanorma::Oiml::Document::Root,
+    pubid_module: nil,
+    renderers: { html: lambda do |_document, **_options|
+      require "metanorma/oiml/html"
+      Metanorma::Oiml::Html::Renderer
+    end },
+    html_engine: :document,
+  ),
+)
