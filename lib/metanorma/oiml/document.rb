@@ -56,8 +56,9 @@ Metanorma::Core::Flavors.register(
     name: :oiml,
     gem: "metanorma-oiml",
     base_flavor: :iso,
-    model_root: Metanorma::Oiml::Document::Root,
+    model_root: Metanorma::Iso::Document::Root,
     pubid_module: nil,
+    publisher_abbr: "OIML",
     renderers: { html: lambda do |_document, **_options|
       require "metanorma/oiml/html"
       Metanorma::Oiml::Html::Renderer
