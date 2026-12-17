@@ -37,6 +37,23 @@ module Metanorma
 
         image['src']
       end
+
+      def self.publishers(doc)
+        Array(doc.bibdata&.contributor).filter_map do |contributor|
+          next unless Array(contributor.role).any? do |role|
+            role.type == 'publisher'
+          end
+
+          contributor.organization
+        end
+      end
+
+      # A confirmed bibdata date marks an OIML document as reconfirmed.
+      def self.reconfirmed_date(doc)
+        confirmed = doc.bibdata&.date&.find { |date| date.type == 'confirmed' }
+        value = confirmed&.on&.content.to_s.strip
+        value unless value.empty?
+      end
     end
   end
 end

@@ -13,7 +13,8 @@ module Metanorma
 
         def publisher_logos_html(doc)
           logos = publisher_logo_spans(slot: 'cover', height: 48, span_class: 'cover-logo')
-          logos + doc.publishers.drop(1).map { |publisher| copublisher_logo_html(publisher) }
+          logos + Metanorma::Oiml::Document.publishers(doc).drop(1)
+            .map { |publisher| copublisher_logo_html(publisher) }
         end
 
         # The theme's cover template renders through the shared front
@@ -30,7 +31,7 @@ module Metanorma
         end
 
         def reconfirmed_html(doc)
-          date = doc.reconfirmed_date
+          date = Metanorma::Oiml::Document.reconfirmed_date(doc)
           return unless date
 
           %(<p class="reconfirmed">Reconfirmed #{escape_html(date)}</p>)
