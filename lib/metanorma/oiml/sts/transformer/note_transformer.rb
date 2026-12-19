@@ -63,8 +63,8 @@ module Metanorma
             body = source_code.body
             return source_code.text unless body
 
-            content = body.content if body.is_a?(Lutaml::Model::Serializable)
-            return CGI.unescapeHTML(Array(content).join) if content && !content.to_s.empty?
+            text = body.decoded_content
+            return text unless text.empty?
 
             source_code.text
           end
