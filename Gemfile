@@ -3,7 +3,6 @@
 source "https://rubygems.org"
 
 gemspec
-gem "metanorma-mirror", "~> 1.0"
 gem "metanorma-iso", "~> 3.5"
 # 0.8.213 drops the element_order of plan-hydrated content-bearing
 # models (an STS xref loses its text): held at the last good release
