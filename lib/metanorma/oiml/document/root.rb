@@ -18,18 +18,11 @@ module Metanorma
                   collection: true
 
         def publishers
-          Array(bibdata&.contributor).filter_map do |contributor|
-            next unless Array(contributor.role).any? { |role| role.type == 'publisher' }
-
-            contributor.organization
-          end
+          Metanorma::Oiml::Document.publishers(self)
         end
 
-        # A confirmed bibdata date marks an OIML document as reconfirmed.
         def reconfirmed_date
-          confirmed = bibdata&.date&.find { |date| date.type == 'confirmed' }
-          value = confirmed&.on&.content.to_s.strip
-          value unless value.empty?
+          Metanorma::Oiml::Document.reconfirmed_date(self)
         end
 
         xml do

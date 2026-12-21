@@ -37,6 +37,23 @@ module Metanorma
 
         image['src']
       end
+
+      def self.publishers(doc)
+        Array(doc.bibdata&.contributor).filter_map do |contributor|
+          next unless Array(contributor.role).any? do |role|
+            role.type == 'publisher'
+          end
+
+          contributor.organization
+        end
+      end
+
+      # A confirmed bibdata date marks an OIML document as reconfirmed.
+      def self.reconfirmed_date(doc)
+        confirmed = doc.bibdata&.date&.find { |date| date.type == 'confirmed' }
+        value = confirmed&.on&.content.to_s.strip
+        value unless value.empty?
+      end
     end
   end
 end
@@ -47,17 +64,18 @@ require "metanorma-core"
 
 # The :oiml flavor-table entry: the OIML flavor's own module namespace
 # (Metanorma::Oiml::Document::Root, Metanorma::Oiml::Html::Renderer),
-# over the iso base (the OIML processor is the ISO one). The taste
-# (metanorma-taste data/oiml) remains the document-attribute and
-# boilerplate overlay; this entry supersedes the taste-registered
-# placeholder once the gem loads.
+# over the iso base (the OIML processor is the ISO one). The flavor's
+# taste configuration (config.yaml beside this file) carries the
+# document-attribute and boilerplate overlay and is registered with
+# Metanorma::TasteRegister below.
 Metanorma::Core::Flavors.register(
   Metanorma::Core::Flavor.new(
     name: :oiml,
     gem: "metanorma-oiml",
     base_flavor: :iso,
-    model_root: Metanorma::Oiml::Document::Root,
+    model_root: Metanorma::Iso::Document::Root,
     pubid_module: nil,
+    publisher_abbr: "OIML",
     renderers: { html: lambda do |_document, **_options|
       require "metanorma/oiml/html"
       Metanorma::Oiml::Html::Renderer
@@ -65,3 +83,14 @@ Metanorma::Core::Flavors.register(
     html_engine: :document,
   ),
 )
+
+# The OIML flavor's own taste configuration (config.yaml beside this
+# file): document-attribute overrides, doctypes, fonts and the oimlsts
+# transformer hook. Registered with metanorma-taste at load — the data
+# lives in this gem, not in metanorma-taste.
+begin
+  require "metanorma-taste"
+  Metanorma::TasteRegister.register_taste_directory(__dir__)
+rescue LoadError
+  # metanorma-taste unavailable; the flavor-table entry still stands
+end
