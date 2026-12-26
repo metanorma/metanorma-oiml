@@ -28,7 +28,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "metanorma-plugin-glossarist", "~> 0.5"
   spec.add_dependency "metanorma-plugin-lutaml", "~> 0.7", ">= 0.7.74"
   spec.add_dependency "metanorma-plugin-plantuml", "~> 1.0.0"
-  spec.add_dependency "lutaml", "~> 0.12.20"
+  spec.add_dependency "lutaml", "~> 0.12.48"
   spec.add_dependency "sts", ">= 0.5.6"
   spec.add_dependency "mml", "~> 2.3"
   spec.add_dependency "moxml", "~> 0.6.55"
