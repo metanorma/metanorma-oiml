@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
 require "metanorma/document"
-# OIML is an ISO-family flavor: the ISO document register must exist for
-# the oiml_document register fallback to resolve during parsing.
+# OIML is an ISO-family flavor: the ISO gem supplies the document model
+# classes, the register fallback and the ISO converter the OIML
+# processor's Asciidoctor backend names.
 require "metanorma/standoc"
-require "metanorma/iso/document"
+require "metanorma-iso"
 require 'base64'
 
 module Metanorma
@@ -25,12 +26,12 @@ module Metanorma
       autoload :Root, "#{__dir__}/document/root"
 
       # The logo of a publisher organization. The flavor's own publisher
-      # logo is a flavor setting: the taste configuration's publisher-logo
-      # asset (carried in this gem, themes/oiml/assets), so generated
-      # output follows the flavor's settings. Another publisher (a
-      # copublisher) keeps the document logo; the Relaton Bib::Logo model
-      # carries the image attributes only (no inline SVG payload), so read
-      # its src.
+      # logo is a flavor setting: the flavor configuration's
+      # publisher-logo asset (carried in this gem, themes/oiml/assets),
+      # so generated output follows the flavor's settings. Another
+      # publisher (a copublisher) keeps the document logo; the Relaton
+      # Bib::Logo model carries the image attributes only (no inline SVG
+      # payload), so read its src.
       def self.publisher_logo(publisher)
         logo = flavor_publisher_logo(publisher) and return logo
 
@@ -64,16 +65,11 @@ module Metanorma
       end
 
       def self.flavor_publisher_abbr
-        return nil unless defined?(Metanorma::TasteRegister)
-
-        Metanorma::TasteRegister.get_config(:oiml)
-          &.base_override&.value_attributes&.publisher_abbr
+        Metanorma::Oiml::Configuration.publisher_abbr
       end
 
       def self.flavor_logo_asset
-        return nil unless defined?(Metanorma::TasteRegister)
-
-        Metanorma::TasteRegister.get(:oiml)&.publisher_logo_path
+        Metanorma::Oiml::Configuration.publisher_logo_path
       end
 
       def self.logo_mimetype(path)
@@ -107,21 +103,24 @@ end
 Metanorma::Registers::Setup.setup_oiml_register
 
 require "metanorma-core"
+require_relative "configuration"
+require_relative "processor"
 
-# The :oiml flavor-table entry: the OIML flavor's own module namespace
-# (Metanorma::Oiml::Document::Root, Metanorma::Oiml::Html::Renderer),
-# over the iso base (the OIML processor is the ISO one). The flavor's
-# taste configuration (config.yaml beside this file) carries the
-# document-attribute and boilerplate overlay and is registered with
-# Metanorma::TasteRegister below.
+Metanorma::Registry.instance.register(Metanorma::Oiml::Processor)
+
+# The :oiml flavor-table entry: a direct flavor (no base_flavor) with
+# its own document model (Metanorma::Oiml::Document::Root) and OIML
+# processor, which carries the flavor's config.yaml data and OIML STS
+# transformer. The HTML renderer is the OIML flavor's own.
 Metanorma::Core::Flavors.register(
   Metanorma::Core::Flavor.new(
     name: :oiml,
     gem: "metanorma-oiml",
-    base_flavor: :iso,
-    model_root: Metanorma::Iso::Document::Root,
+    model_root: Metanorma::Oiml::Document::Root,
+    processor: Metanorma::Oiml::Processor,
     pubid_module: nil,
-    publisher_abbr: "OIML",
+    publisher_abbr: Metanorma::Oiml::Configuration.publisher_abbr,
+    doctype_map: Metanorma::Oiml::Configuration.doctype_map,
     renderers: { html: lambda do |_document, **_options|
       require "metanorma/oiml/html"
       Metanorma::Oiml::Html::Renderer
@@ -129,14 +128,3 @@ Metanorma::Core::Flavors.register(
     html_engine: :document,
   ),
 )
-
-# The OIML flavor's own taste configuration (config.yaml beside this
-# file): document-attribute overrides, doctypes, fonts and the oimlsts
-# transformer hook. Registered with metanorma-taste at load — the data
-# lives in this gem, not in metanorma-taste.
-begin
-  require "metanorma-taste"
-  Metanorma::TasteRegister.register_taste_directory(__dir__)
-rescue LoadError
-  # metanorma-taste unavailable; the flavor-table entry still stands
-end
