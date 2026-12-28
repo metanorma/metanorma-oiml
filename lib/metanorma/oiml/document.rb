@@ -6,7 +6,6 @@ require "metanorma/document"
 require "metanorma/standoc"
 require "metanorma/iso/document"
 require 'base64'
-require 'nokogiri'
 
 module Metanorma
   module Registers
@@ -25,28 +24,64 @@ module Metanorma
     module Document
       autoload :Root, "#{__dir__}/document/root"
 
-      # The logo image of a publisher organization. The ISO document mirror
-      # carried the raw <image> markup (inline SVG included); the Relaton
-      # Bib::Logo model carries the image attributes only, so read its src.
+      # The logo of a publisher organization. The flavor's own publisher
+      # logo is a flavor setting: the taste configuration's publisher-logo
+      # asset (carried in this gem, themes/oiml/assets), so generated
+      # output follows the flavor's settings. Another publisher (a
+      # copublisher) keeps the document logo; the Relaton Bib::Logo model
+      # carries the image attributes only (no inline SVG payload), so read
+      # its src.
       def self.publisher_logo(publisher)
+        logo = flavor_publisher_logo(publisher) and return logo
+
         logo = Array(publisher.logo).first
         return unless logo
-
-        content = logo.respond_to?(:content) ? logo.content : nil
-        return logo_from_markup(content) unless content.to_s.empty?
 
         image = logo.respond_to?(:image) ? logo.image : nil
         image.respond_to?(:src) ? image.src : nil
       end
 
-      def self.logo_from_markup(content)
-        image = Nokogiri::XML.fragment(content).at_xpath("./*[local-name()='image']")
-        return unless image
+      # The publisher-logo asset declared in the flavor settings
+      # (config.yaml publisher-logo) as a data URI.
+      def self.flavor_publisher_logo(publisher)
+        return nil unless flavor_publisher?(publisher)
 
-        svg = image.at_xpath("./*[local-name()='svg']")
-        return "data:image/svg+xml;base64,#{Base64.strict_encode64(svg.to_xml)}" if svg
+        path = flavor_logo_asset
+        return nil unless path && File.file?(path)
 
-        image['src']
+        "data:#{logo_mimetype(path)};base64,#{Base64.strict_encode64(File.binread(path))}"
+      end
+
+      def self.flavor_publisher?(publisher)
+        abbreviation = publisher_abbreviation(publisher)
+        !abbreviation.empty? && abbreviation == flavor_publisher_abbr
+      end
+
+      def self.publisher_abbreviation(publisher)
+        abbreviation = publisher.respond_to?(:abbreviation) ? publisher.abbreviation : nil
+        abbreviation = abbreviation.content if abbreviation.respond_to?(:content)
+        abbreviation.to_s.strip
+      end
+
+      def self.flavor_publisher_abbr
+        return nil unless defined?(Metanorma::TasteRegister)
+
+        Metanorma::TasteRegister.get_config(:oiml)
+          &.base_override&.value_attributes&.publisher_abbr
+      end
+
+      def self.flavor_logo_asset
+        return nil unless defined?(Metanorma::TasteRegister)
+
+        Metanorma::TasteRegister.get(:oiml)&.publisher_logo_path
+      end
+
+      def self.logo_mimetype(path)
+        case File.extname(path).downcase
+        when ".svg" then "image/svg+xml"
+        when ".png" then "image/png"
+        else "application/octet-stream"
+        end
       end
 
       def self.publishers(doc)
