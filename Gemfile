@@ -1,9 +1,16 @@
 # frozen_string_literal: true
 
 source "https://rubygems.org"
+git_source(:github) { |repo| "https://github.com/#{repo}" }
 
 gemspec
-gem "metanorma-iso", "~> 3.5"
+
+# The mxg stack: the metanorma gems this branch works with are carried as
+# one PR per repository, cross-linked — the set is listed in
+# metanorma/mxg (MXG-STACK.md). Nothing is released for it.
+gem "metanorma", github: "metanorma/metanorma", branch: "feat/mxg-stack"
+gem "metanorma-iso", github: "metanorma/metanorma-iso",
+    branch: "feat/mxg-stack"
 # 0.8.213 drops the element_order of plan-hydrated content-bearing
 # models (an STS xref loses its text): held at the last good release
 # until lutaml-model#1369 ships.
