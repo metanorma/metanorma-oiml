@@ -9,9 +9,9 @@ require 'metanorma/oiml/document'
 RSpec.describe 'Compiling dual-published OIML AsciiDoc' do
   it 'carries the second publisher name, abbreviation and local logo into the OIML model' do
     document = Metanorma::Oiml::Document::Root.from_xml(compile_d10)
-    expect(document.publishers.map(&:abbreviation)).to eq(%w[OIML ILAC])
+    expect(document.publishers.map { |p| p.abbreviation&.content }).to eq(%w[OIML ILAC])
     ilac = document.publishers.last
-    expect(ilac.name.first.content.join).to eq('International Laboratory Accreditation Cooperation')
+    expect(ilac.name.first.content).to eq('International Laboratory Accreditation Cooperation')
     logo = Metanorma::Oiml::Document.publisher_logo(ilac)
     expect(logo).to start_with('data:image/svg+xml;base64,')
     expect(Base64.strict_decode64(logo.split(',', 2).last)).to include('>ILAC</text>')

@@ -14,8 +14,8 @@ RSpec.describe 'OIML dual publication in the model and HTML' do
 
   it 'round-trips both publishers and their metadata without treating the author as a publisher' do
     reparsed = Metanorma::Oiml::Document::Root.from_xml(document.to_xml)
-    expect(reparsed.publishers.map(&:abbreviation)).to eq(%w[OIML ILAC])
-    expect(reparsed.publishers.last.logo.first.content).to include('ilac.svg')
+    expect(reparsed.publishers.map { |p| p.abbreviation&.content }).to eq(%w[OIML ILAC])
+    expect(reparsed.publishers.last.logo.first.image.src).to include('ilac.svg')
   end
 
   it 'shows the ILAC logo on the HTML cover' do
@@ -47,7 +47,7 @@ RSpec.describe 'OIML dual publication in STS' do
   end
 
   it 'leaves the STS custom metadata unchanged for an OIML-only document' do
-    document.bibdata.contributor.reject! { |c| c.organization&.abbreviation == 'ILAC' }
+    document.bibdata.contributor.reject! { |c| c.organization&.abbreviation&.content == 'ILAC' }
     xml = Nokogiri::XML(Metanorma::Oiml::Sts.convert(document.to_xml))
     expect(xml.css('custom-meta > meta-name').map(&:text)).to eq(['oiml-doc-series'])
   end
