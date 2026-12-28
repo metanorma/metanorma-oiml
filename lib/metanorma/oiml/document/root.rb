@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "relaton/oiml"
+
 module Metanorma
   module Oiml
     module Document
@@ -10,8 +12,7 @@ module Metanorma
           :oiml_document
         end
 
-        attribute :bibdata,
-                  Metanorma::IsoDocument::Metadata::IsoBibliographicItem
+        attribute :bibdata, ::Relaton::Oiml::Bibdata
         attribute :preface, Metanorma::IsoDocument::Sections::IsoPreface
         attribute :sections, Metanorma::IsoDocument::Sections::IsoSections
         attribute :annex, Metanorma::IsoDocument::Sections::IsoAnnexSection,
