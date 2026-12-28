@@ -23,7 +23,7 @@ RSpec.describe 'OIML dual publication in the model and HTML' do
     cover = Nokogiri::HTML.fragment(renderer.generate_body(document))
     expect(cover.at_css('[aria-label="OIML logo"] svg')).not_to be_nil
     logo = cover.at_css('img[alt="International Laboratory Accreditation Cooperation"]')
-    expect(logo&.[]('src')).to start_with('data:image/svg+xml;base64,')
+    expect(logo&.[]('src')).to eq('ilac.svg')
   end
 end
 
@@ -42,8 +42,9 @@ RSpec.describe 'OIML dual publication in STS' do
       'publisher-2' => 'International Laboratory Accreditation Cooperation',
       'publisher-abbr-2' => 'ILAC'
     )
-    expect(Base64.strict_decode64(metadata.fetch('publisher-logo-2').split(',', 2).last))
-      .to include('<text>ILAC</text>')
+    expect(Base64.strict_decode64(metadata.fetch('publisher-logo-1').split(',', 2).last))
+      .to include('<svg')
+    expect(metadata.fetch('publisher-logo-2')).to eq('ilac.svg')
   end
 
   it 'leaves the STS custom metadata unchanged for an OIML-only document' do
