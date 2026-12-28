@@ -12,9 +12,11 @@ RSpec.describe 'Compiling dual-published OIML AsciiDoc' do
     expect(document.publishers.map { |p| p.abbreviation&.content }).to eq(%w[OIML ILAC])
     ilac = document.publishers.last
     expect(ilac.name.first.content).to eq('International Laboratory Accreditation Cooperation')
-    logo = Metanorma::Oiml::Document.publisher_logo(ilac)
-    expect(logo).to start_with('data:image/svg+xml;base64,')
-    expect(Base64.strict_decode64(logo.split(',', 2).last)).to include('>ILAC</text>')
+    expect(Metanorma::Oiml::Document.publisher_logo(ilac)).to eq('ilac.svg')
+    oiml = document.publishers.first
+    flavor_logo = Metanorma::Oiml::Document.publisher_logo(oiml)
+    expect(flavor_logo).to start_with('data:image/svg+xml;base64,')
+    expect(Base64.strict_decode64(flavor_logo.split(',', 2).last)).to include('<svg')
   end
 
   def compile_d10

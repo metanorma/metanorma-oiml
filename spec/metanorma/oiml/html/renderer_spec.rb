@@ -29,6 +29,6 @@ RSpec.describe Metanorma::Oiml::Html::Renderer do
     expect(cover.css('.cover-logo-bw[aria-label="OIML logo"] svg').size).to eq(1)
     expect(cover.css('.cover-logo').size).to eq(2)
     copublisher = cover.at_css('img[alt="International Laboratory Accreditation Cooperation"]')
-    expect(copublisher&.[]('src')).to start_with('data:image/svg+xml;base64,')
+    expect(copublisher&.[]('src')).to eq('ilac.svg')
   end
 end
