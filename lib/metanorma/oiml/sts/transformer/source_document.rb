@@ -41,15 +41,14 @@ module Metanorma
           def language
             return "en" unless bibdata
             langs = bibdata.language rescue nil
-            return "en" unless langs
-            lang = langs.is_a?(Array) ? langs.first : langs
-            val = lang.is_a?(String) ? lang : lang.value.to_s
+            lang = Array(langs).first
+            val = lang.is_a?(String) ? lang : (lang&.value).to_s
             val.strip.match?(/\A[a-z]{2}(-[A-Z]{2})?\z/) ? val.strip : "en"
           end
 
           def docidentifier
             return nil unless bibdata
-            ids = bibdata.doc_identifier rescue nil
+            ids = bibdata.docidentifier rescue nil
             return nil unless ids
             Array(ids).each do |id_obj|
               next if id_obj.type
@@ -68,11 +67,27 @@ module Metanorma
 
           def title(type: nil)
             return nil unless bibdata
-            titles = bibdata.titles rescue nil
+            titles = bibdata.title rescue nil
             return nil unless titles
             titles = Array(titles)
             t = titles.find { |x| type.nil? || (x.type == type rescue false) } || titles.first
             text_of(t)
+          end
+
+          # The Relaton title entries for a language: one entry per title
+          # component ("main", "title-main", "title-part", ...).
+          def titles_in(language)
+            Array(bibdata&.title).select do |entry|
+              entry.language.to_s == language
+            end
+          end
+
+          def title_component(entries, *types)
+            entry = entries.find do |candidate|
+              types.include?(candidate.type.to_s) &&
+                !candidate.content.to_s.strip.empty?
+            end
+            entry&.content&.to_s&.strip
           end
 
           def formatted_title
@@ -80,11 +95,12 @@ module Metanorma
             # The composed model #title can raise on documents whose front
             # lacks the title structure it expects; fall back to the
             # generic wrapper title rather than failing the transform.
-            iso_title = (bibdata.title rescue nil)
-            return title unless iso_title
-            main = abstract_title_value(iso_title.title_main)
-            part_prefix = abstract_title_value(iso_title.title_part_prefix)
-            part = abstract_title_value(iso_title.title_part)
+            entries = titles_in("en")
+            return title if entries.empty?
+            main = title_component(entries, "title-main") ||
+              title_component(entries, "main")
+            part_prefix = title_component(entries, "title-part-prefix")
+            part = title_component(entries, "title-part")
             segments = [main]
             if part_prefix && !part_prefix.empty?
               segments << (part && !part.empty? ? "#{part_prefix}:#{part}" : part_prefix)
@@ -94,12 +110,6 @@ module Metanorma
             segments.reject! { |s| s.nil? || s.empty? }
             return title if segments.empty?
             segments.join(" — ")
-          end
-
-          def abstract_title_value(abstract)
-            return nil if abstract.nil?
-            val = abstract.value rescue nil
-            val.nil? ? nil : val.to_s.strip
           end
 
           def copyright_year
@@ -134,12 +144,16 @@ module Metanorma
             copyright_year
           end
 
+          # The ISO reader this tree reads declares the foreword as a
+          # collection; the block dispatch needs the section itself. Handed
+          # the raw Array it found no attribute registry and the foreword
+          # rendered empty (metanorma-document#352).
           def foreword
-            typed_root.preface&.foreword
+            Array(typed_root.preface&.foreword).first
           end
 
           def introduction
-            typed_root.preface&.introduction
+            Array(typed_root.preface&.introduction).first
           end
 
           # Top-level sections of every kind — <clause>, <terms>,

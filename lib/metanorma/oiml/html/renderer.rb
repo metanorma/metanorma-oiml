@@ -13,22 +13,37 @@ module Metanorma
 
         def publisher_logos_html(doc)
           logos = publisher_logo_spans(slot: 'cover', height: 48, span_class: 'cover-logo')
-          logos + doc.publishers.drop(1).map { |publisher| copublisher_logo_html(publisher) }
+          logos + Metanorma::Oiml::Document.publishers(doc).drop(1)
+            .map { |publisher| copublisher_logo_html(publisher) }
+        end
+
+        # The theme's cover template renders through the shared front
+        # matter, which carries no publisher logos of its own: the logo
+        # spans (and the copublisher's) ride in as an assign, or the cover
+        # shows none.
+        def front_matter_assigns(doc)
+          super.merge('publisher_logos' => publisher_logos_html(doc),
+                      'reconfirmed_html' => reconfirmed_html(doc))
         end
 
         def render_coverpage(doc)
-          cover = super
-          date = doc.reconfirmed_date
-          return cover unless date
+          "#{super}#{reconfirmed_html(doc)}"
+        end
 
-          "#{cover}<p class=\"reconfirmed\">Reconfirmed #{escape_html(date)}</p>"
+        def reconfirmed_html(doc)
+          date = Metanorma::Oiml::Document.reconfirmed_date(doc)
+          return unless date
+
+          %(<p class="reconfirmed">Reconfirmed #{escape_html(date)}</p>)
         end
 
         private
 
         def copublisher_logo_html(publisher)
           name = Array(Array(publisher.name).first&.content).join
-          label = CGI.escapeHTML(name.empty? ? publisher.abbreviation.to_s : name)
+          abbreviation = publisher.abbreviation
+          abbreviation = abbreviation.content if abbreviation.respond_to?(:content)
+          label = CGI.escapeHTML(name.empty? ? abbreviation.to_s : name)
           src = Metanorma::Oiml::Document.publisher_logo(publisher)
           %(<span class="cover-logo">#{publisher_logo_image(src, label)}</span>)
         end

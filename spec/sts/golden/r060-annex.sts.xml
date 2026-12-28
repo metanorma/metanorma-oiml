@@ -3362,7 +3362,11 @@ C3 — <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mn>30
             <tbody>
               <tr>
                 <td>
-</td>
+                  <fig id="_5f12a1a7-c123-2729-b87f-3b61ecc404f0">
+                    <label>Figure E.1</label>
+                    <caption/>
+                  </fig>
+                </td>
                 <td>
                   <p id="_6199b20c-b0f4-5b90-de4a-049dcad86250">Movement possible normal to load axis</p>
                   <non-normative-note>
@@ -3372,7 +3376,11 @@ C3 — <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mn>30
               </tr>
               <tr>
                 <td>
-</td>
+                  <fig id="_1f08b5d2-15f4-a548-88e6-ef995dee05f1">
+                    <label>Figure E.2</label>
+                    <caption/>
+                  </fig>
+                </td>
                 <td>
                   <p id="_69fc2ef0-1196-a29c-a7d8-76ea3a2d9476">Movement possible normal to load axis, with reversing force (spring-back effect)</p>
                   <non-normative-note>
@@ -3382,7 +3390,11 @@ C3 — <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mn>30
               </tr>
               <tr>
                 <td>
-</td>
+                  <fig id="_101c8d95-5f4d-afe1-86a7-b233a8357012">
+                    <label>Figure E.3</label>
+                    <caption/>
+                  </fig>
+                </td>
                 <td>
                   <p id="_0875ef93-5931-56a0-35fe-37ae0fda347e">Inclination possible</p>
                   <non-normative-note>
@@ -3392,7 +3404,11 @@ C3 — <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mn>30
               </tr>
               <tr>
                 <td>
-</td>
+                  <fig id="_fbfe606a-6b91-9730-c9d3-6d84428b9685">
+                    <label>Figure E.4</label>
+                    <caption/>
+                  </fig>
+                </td>
                 <td>
                   <p id="_38789574-b61f-62d2-0e69-0a41c230a490">Indicates auto-centring effect of the complete mounting assembly of one load cell</p>
                 </td>
@@ -3482,7 +3498,10 @@ C3 — <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mn>30
             <tbody>
               <tr>
                 <td>
-</td>
+                  <fig id="_2d296f29-5eea-3a45-3f89-b4f267df6624">
+                    <caption/>
+                  </fig>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -3496,7 +3515,10 @@ C3 — <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mn>30
             <tbody>
               <tr>
                 <td>
-</td>
+                  <fig id="_7bd53302-0b65-c458-0a48-209443900752">
+                    <caption/>
+                  </fig>
+                </td>
               </tr>
             </tbody>
           </table>

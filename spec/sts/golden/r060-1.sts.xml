@@ -224,8 +224,8 @@ The terms that appear below that line (related to parameters <inline-formula><mm
             </p>
             <p>load cell from which the output provides either measurable data or direct information representing the measurand value</p>
             <non-normative-note>
-              <p id="_b6ce9843-6939-5d37-a226-364f86fa0792">The ratio between output and input may be adjustable and this type of load cell may utilise</p>
               <label>Note:</label>
+              <p id="_b6ce9843-6939-5d37-a226-364f86fa0792">The ratio between output and input may be adjustable and this type of load cell may utilise</p>
               <list list-type="bullet">
                 <list-item>
                   <p id="_17bad211-3afe-b3f5-74b2-bcdd1a55e39b">passive electronics (e.g. strain gauges), and</p>
@@ -243,8 +243,8 @@ The terms that appear below that line (related to parameters <inline-formula><mm
             </p>
             <p>load cell which is capable of performing the functions as described under analogue-passive load cell (3.1.3.1) and which also utilises active electronics</p>
             <non-normative-note>
-              <p id="_b66822ee-c6d5-b83d-a0e3-d3519564a95c">This type of load cell may utilise the active electronics for</p>
               <label>Note:</label>
+              <p id="_b66822ee-c6d5-b83d-a0e3-d3519564a95c">This type of load cell may utilise the active electronics for</p>
               <list list-type="bullet">
                 <list-item>
                   <p id="_51a936e7-ec55-c44f-6ace-298462bee2a5">gaining an electronic representation of the measurand value,</p>
@@ -396,8 +396,8 @@ The terms that appear below that line (related to parameters <inline-formula><mm
             </list-item>
           </list>
           <non-normative-note>
-            <p id="_f4936eae-1b68-0833-8fb0-b76bf90213f5">The examples provided are not intended to be limiting.</p>
             <label>Note:</label>
+            <p id="_f4936eae-1b68-0833-8fb0-b76bf90213f5">The examples provided are not intended to be limiting.</p>
           </non-normative-note>
         </sec>
       </sec>
@@ -418,7 +418,7 @@ The terms that appear below that line (related to parameters <inline-formula><mm
           </p>
           <p>range between the maximum load of the measuring range <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>D</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula> and minimum
 load of the measuring range <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>D</mml:mi><mml:mtext>min</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula></p>
-          <p>load cell measuring range <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mo>=</mml:mo><mml:mrow><mml:mo>(</mml:mo><mml:msub><mml:mi>D</mml:mi><mml:mtext>max</mml:mtext></mml:msub><mml:mo>−</mml:mo><mml:msub><mml:mi>D</mml:mi><mml:mtext>min</mml:mtext></mml:msub><mml:mo/></mml:mrow></mml:mstyle></mml:math></inline-formula>)</p>
+          <p>load cell measuring range <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mo>=</mml:mo><mml:mrow><mml:mo>(</mml:mo><mml:msub><mml:mi>D</mml:mi><mml:mtext>max</mml:mtext></mml:msub><mml:mo>−</mml:mo><mml:msub><mml:mi>D</mml:mi><mml:mtext>min</mml:mtext></mml:msub><mml:mo></mml:mo></mml:mrow></mml:mstyle></mml:math></inline-formula>)</p>
         </sec>
         <sec id="term-load-cell-output">
           <title>3.5.3</title>
@@ -456,9 +456,9 @@ load of the measuring range <inline-formula><mml:math><mml:mstyle displaystyle="
           <p>range of values of the quantity expressed in units of mass that may be applied to a load cell</p>
           <p>maximum measuring range <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mo>=</mml:mo><mml:mrow><mml:mo>(</mml:mo><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub><mml:mo>−</mml:mo><mml:msub><mml:mi>E</mml:mi><mml:mtext>min</mml:mtext></mml:msub><mml:mo>)</mml:mo></mml:mrow></mml:mstyle></mml:math></inline-formula></p>
           <non-normative-note>
+            <label>Note:</label>
             <p id="_3d4a2d18-3ed5-4bf8-cd65-d9e3cd113232">maximum measuring range is the range between maximum capacity <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula>
 and minimum dead load <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>min</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula></p>
-            <label>Note:</label>
           </non-normative-note>
         </sec>
         <sec id="sec-3.5.8">
@@ -512,8 +512,8 @@ measuring range (<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml
           </p>
           <p>ratio of the maximum measuring range, to two times the minimum dead load output return, DR</p>
           <non-normative-note>
-            <p id="_13aafd28-dceb-69f7-4a48-95a7888f18e5">This ratio is used to describe multi-interval instruments.</p>
             <label>Note:</label>
+            <p id="_13aafd28-dceb-69f7-4a48-95a7888f18e5">This ratio is used to describe multi-interval instruments.</p>
           </non-normative-note>
         </sec>
         <sec id="sec-3.5.15">
@@ -524,8 +524,8 @@ measuring range (<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml
           <p>ratio of the maximum measuring range, to the minimum load cell verification interval,
 <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>v</mml:mi><mml:mtext>min</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula></p>
           <non-normative-note>
-            <p id="_1d8b121d-9453-829c-e7eb-5a10aa024ac4">This ratio describes the resolution of the load cell independent from the load cell capacity.</p>
             <label>Note:</label>
+            <p id="_1d8b121d-9453-829c-e7eb-5a10aa024ac4">This ratio describes the resolution of the load cell independent from the load cell capacity.</p>
           </non-normative-note>
         </sec>
         <sec id="term-safe-load-limit-_E___lim___">
@@ -560,8 +560,8 @@ measuring range (<inline-formula><mml:math><mml:mstyle displaystyle="false"><mml
           </p>
           <p>value of a dimensionless fraction expressed as a decimal (for example, 0.7) representing that portion of an error observed in the (weighing) instrument which is attributed to the load cell alone</p>
           <non-normative-note>
-            <p id="_58f20487-a409-b310-d6b6-205f4000bb07">This value is used in determining the MPE (see <xref ref-type="sec" rid="sec_3.7.10">3.7.10</xref>).</p>
             <label>Note:</label>
+            <p id="_58f20487-a409-b310-d6b6-205f4000bb07">This value is used in determining the MPE (see <xref ref-type="sec" rid="sec_3.7.10">3.7.10</xref>).</p>
           </non-normative-note>
         </sec>
         <sec id="term-durability-error">
@@ -636,8 +636,8 @@ obtained by decreasing the load from maximum load (<inline-formula><mml:math><mm
           <p>(For additional notes, refer to the OIML V 2-200:2012).</p>
           <p>[SOURCE: OIML V 2-200:2012, 2.16[2] ]</p>
           <non-normative-note>
-            <p id="_e95c8de0-ed02-6e6e-86c1-0b70949d9a85">The term “measurement error” in this Recommendation refers to load cell measurement errors.</p>
             <label>Note:</label>
+            <p id="_e95c8de0-ed02-6e6e-86c1-0b70949d9a85">The term “measurement error” in this Recommendation refers to load cell measurement errors.</p>
           </non-normative-note>
         </sec>
         <sec id="term-measured-quantity-_value_">
@@ -1372,18 +1372,18 @@ the apportioning factor, <inline-formula><mml:math><mml:mstyle displaystyle="fal
           <p id="_7ebfcaf1-ac16-500b-f104-cbf50e0e46f3">The difference in readings taken after 20 minutes of exposure to 90 % to 100 % of
 <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula> and at 30 minutes of exposure to 90 % to 100 % of <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula> shall not exceed 0.15 times the absolute value of MPE.</p>
           <non-normative-example>
+            <label>Example 1</label>
             <p id="_5963c84e-b972-44ab-74e8-9767d44e9a96">Load cell class: C3 (declared by the manufacturer)</p>
             <p id="_59959dba-f4a7-6170-9818-60efdcdd5fff">Apportioning factor: <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>p</mml:mi><mml:mtext>LC</mml:mtext></mml:msub><mml:mo>=</mml:mo><mml:mn>0,7</mml:mn></mml:mstyle></mml:math></inline-formula></p>
             <p id="_94de4de5-af51-23bb-73f4-f0285b4639b5">Applied load: <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>D</mml:mi><mml:mtext>max</mml:mtext></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula> (test specification)</p>
             <p id="_5926c37a-2ae7-7e1e-cf82-5416a327ce96">Maximum difference between the reading <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mo>=</mml:mo><mml:mn>0,7</mml:mn><mml:mo>×</mml:mo><mml:mrow><mml:mo>(</mml:mo><mml:mn>0,7</mml:mn><mml:mo>×</mml:mo><mml:mn>1,5</mml:mn><mml:mi>v</mml:mi><mml:mo>)</mml:mo></mml:mrow><mml:mo>=</mml:mo><mml:mn>0,735</mml:mn><mml:mi>v</mml:mi></mml:mstyle></mml:math></inline-formula></p>
-            <label>Example 1</label>
           </non-normative-example>
           <non-normative-example>
+            <label>Example 2</label>
             <p id="_664dd085-4c10-2be3-892a-dcee85d46770">Load cell class: C3 (declared by the manufacturer)</p>
             <p id="_a97356ae-2a1a-47f3-cdbc-bf33fb474602">Apportioning factor: <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>p</mml:mi><mml:mtext>LC</mml:mtext></mml:msub><mml:mo>=</mml:mo><mml:mn>0,7</mml:mn></mml:mstyle></mml:math></inline-formula></p>
             <p id="_c2f8e950-b176-e174-d318-66556925fc56">Applied load: <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:msub><mml:mi>D</mml:mi><mml:mtext>max</mml:mtext></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mi>E</mml:mi><mml:mtext>max</mml:mtext></mml:msub></mml:mstyle></mml:math></inline-formula> (test specification)</p>
             <p id="_b6203912-4587-b3f8-b6ea-b0bb681cff18">Maximum difference between the initial reading <inline-formula><mml:math><mml:mstyle displaystyle="false"><mml:mo>=</mml:mo><mml:mn>0,15</mml:mn><mml:mo>×</mml:mo><mml:mrow><mml:mo>(</mml:mo><mml:mn>0,7</mml:mn><mml:mo>×</mml:mo><mml:mn>1,5</mml:mn><mml:mtext> v</mml:mtext><mml:mo>)</mml:mo></mml:mrow><mml:mo>=</mml:mo><mml:mn>0,157 5</mml:mn><mml:mtext> v</mml:mtext></mml:mstyle></mml:math></inline-formula></p>
-            <label>Example 2</label>
           </non-normative-example>
         </sec>
         <sec id="_15c5946d-4d52-90fe-a444-16baa68e7249">

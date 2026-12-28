@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "relaton/oiml"
+
 module Metanorma
   module Oiml
     module Document
@@ -10,26 +12,18 @@ module Metanorma
           :oiml_document
         end
 
-        attribute :bibdata,
-                  Metanorma::IsoDocument::Metadata::IsoBibliographicItem
+        attribute :bibdata, ::Relaton::Oiml::Bibdata
         attribute :preface, Metanorma::IsoDocument::Sections::IsoPreface
         attribute :sections, Metanorma::IsoDocument::Sections::IsoSections
         attribute :annex, Metanorma::IsoDocument::Sections::IsoAnnexSection,
                   collection: true
 
         def publishers
-          Array(bibdata&.contributor).filter_map do |contributor|
-            next unless Array(contributor.role).any? { |role| role.type == 'publisher' }
-
-            contributor.organization
-          end
+          Metanorma::Oiml::Document.publishers(self)
         end
 
-        # A confirmed bibdata date marks an OIML document as reconfirmed.
         def reconfirmed_date
-          confirmed = bibdata&.date&.find { |date| date.type == 'confirmed' }
-          value = confirmed&.on&.content.to_s.strip
-          value unless value.empty?
+          Metanorma::Oiml::Document.reconfirmed_date(self)
         end
 
         xml do
