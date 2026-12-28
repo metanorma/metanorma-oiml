@@ -41,7 +41,9 @@ module Metanorma
 
         def copublisher_logo_html(publisher)
           name = Array(Array(publisher.name).first&.content).join
-          label = CGI.escapeHTML(name.empty? ? publisher.abbreviation.to_s : name)
+          abbreviation = publisher.abbreviation
+          abbreviation = abbreviation.content if abbreviation.respond_to?(:content)
+          label = CGI.escapeHTML(name.empty? ? abbreviation.to_s : name)
           src = Metanorma::Oiml::Document.publisher_logo(publisher)
           %(<span class="cover-logo">#{publisher_logo_image(src, label)}</span>)
         end

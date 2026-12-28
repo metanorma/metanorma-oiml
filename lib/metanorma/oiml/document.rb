@@ -25,10 +25,21 @@ module Metanorma
     module Document
       autoload :Root, "#{__dir__}/document/root"
 
+      # The logo image of a publisher organization. The ISO document mirror
+      # carried the raw <image> markup (inline SVG included); the Relaton
+      # Bib::Logo model carries the image attributes only, so read its src.
       def self.publisher_logo(publisher)
-        content = Array(publisher.logo).first&.content
-        return if content.to_s.empty?
+        logo = Array(publisher.logo).first
+        return unless logo
 
+        content = logo.respond_to?(:content) ? logo.content : nil
+        return logo_from_markup(content) unless content.to_s.empty?
+
+        image = logo.respond_to?(:image) ? logo.image : nil
+        image.respond_to?(:src) ? image.src : nil
+      end
+
+      def self.logo_from_markup(content)
         image = Nokogiri::XML.fragment(content).at_xpath("./*[local-name()='image']")
         return unless image
 
@@ -51,7 +62,7 @@ module Metanorma
       # A confirmed bibdata date marks an OIML document as reconfirmed.
       def self.reconfirmed_date(doc)
         confirmed = doc.bibdata&.date&.find { |date| date.type == 'confirmed' }
-        value = confirmed&.on&.content.to_s.strip
+        value = (confirmed&.at || confirmed&.from).to_s.strip
         value unless value.empty?
       end
     end

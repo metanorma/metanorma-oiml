@@ -61,9 +61,11 @@ module Metanorma
           end
 
           def publisher_metadata(source, publisher)
+            abbreviation = publisher.abbreviation
+            abbreviation = abbreviation.content if abbreviation.respond_to?(:content)
             {
               'publisher' => source.text_of(Array(publisher.name).first),
-              'publisher-abbr' => publisher.abbreviation,
+              'publisher-abbr' => abbreviation,
               'publisher-logo' => Metanorma::Oiml::Document.publisher_logo(publisher)
             }
           end
