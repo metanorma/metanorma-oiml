@@ -1,0 +1,38 @@
+# OIML flavor package manifest — the v1 package entry point (mxg #32).
+#
+# The OIML flavor data package: the publisher branding (#58), the theme
+# bundle and assets, the label style and the publication PDF stylesheet.
+# Declaration paths resolve relative to this directory. The theme bundle
+# and label style are package copies of the gem's current sources; the
+# legacy lib/ paths remain as runtime fallbacks while the flavor converts
+# (mxg #34).
+schema_version: "1"
+id: oiml
+version: "1.0.0"
+name: OIML
+authors:
+  - International Organization of Legal Metrology
+license: MIT
+lifecycle: active
+capabilities:
+  - theme
+  - labels
+  - pdf
+  - branding
+branding:
+  name: International Organization of Legal Metrology
+  abbreviation: OIML
+  logo: assets/oiml-logo_icon-light.svg
+declarations:
+  theme: outputs/theme/theme.yaml
+  assets: outputs/theme/assets
+  labels:
+    - name: oiml
+      path: ../../lib/metanorma/oiml/label_style.lml
+  pdf: ../../lib/metanorma/oiml/oiml.xsl
+provenance:
+  source: metanorma-oiml
+  gem: metanorma-oiml
+  version: "0.1.19"
+  repository: https://github.com/metanorma/metanorma-oiml
+  path: data/oiml

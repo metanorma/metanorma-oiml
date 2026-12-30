@@ -84,6 +84,26 @@ module Metanorma
           add_terms_into(root.sections, node)
         end
 
+        # An OIML foreword may be authored as subclauses (a foreword "by
+        # the OIML" followed by one "by the author"): each nested section is
+        # a subclause of the foreword, in source order, as the legacy
+        # foreword_parse builds them.
+        def add_foreword(root, nodes)
+          foreword = ISO::Sections::IsoForewordSection.new
+          foreword.id = "_#{Metanorma::Utils.random_uuid}"
+          foreword.obligation = "informative"
+          foreword.title = title_element("Foreword")
+          Array(nodes).each_with_index do |node, index|
+            at = "document/foreword/#{index}"
+            if node.is_a?(CORE::SectionElement)
+              append(foreword, "clause", build_clause(node, obligation: "informative"))
+            else
+              block(foreword, node, at)
+            end
+          end
+          append(root.preface, "foreword", foreword)
+        end
+
         def add_terms_into(container, node)
           register_term_designations(node)
           terms = build_terms(node)
@@ -155,6 +175,7 @@ module Metanorma
           domain = nil
           verbal = nil
           notes = []
+          examples = []
           sources = []
           Array(node.children).each_with_index do |child, index|
             next if comment?(child)
@@ -163,6 +184,8 @@ module Metanorma
             at = "document/term/#{index}"
             if term_note?(child)
               notes << build_termnote(child, at)
+            elsif term_example?(child)
+              examples << build_termexample(child, at)
             elsif term_source?(child)
               sources << term_concept_source(child, at)
             elsif child.is_a?(CORE::ParagraphBlock)
@@ -188,9 +211,31 @@ module Metanorma
             domain: domain,
             definition: verbal,
             notes: notes,
+            examples: examples,
             sources: sources,
             language: @node&.attr("language") || "en",
           )
+        end
+
+        # An example block inside a term entry is the term's example: the
+        # legacy `term_example` converter emits <termexample> wrapping the
+        # block content (a paragraph or blocks), not <example>.
+        def term_example?(node)
+          node.is_a?(CORE::ExampleBlock)
+        end
+
+        def build_termexample(node, path)
+          example = ::Metanorma::Iso::Document::Terms::TermExample.new(
+            id: id(node, path),
+          )
+          inlines, blocks = Array(node.children)
+            .partition { |child| inline_child?(child) }
+          unless inlines.empty?
+            append(example, "p", paragraph(node, "#{path}/p", authored: false,
+                                                         children: inlines))
+          end
+          blocks.each_with_index { |child, index| block(example, child, "#{path}/#{index}") }
+          example
         end
 
         # A term source's locality may be given as a citation argument
