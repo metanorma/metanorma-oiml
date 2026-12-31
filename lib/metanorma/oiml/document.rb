@@ -23,6 +23,7 @@ module Metanorma
 
   module Oiml
     module Document
+      autoload :Builder, "#{__dir__}/document/builder"
       autoload :Root, "#{__dir__}/document/root"
 
       # The logo of a publisher organization. The flavor's own publisher

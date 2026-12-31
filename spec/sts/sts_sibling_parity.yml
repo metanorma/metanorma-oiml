@@ -133,7 +133,7 @@ files:
     oiml: c680d5c3f4c5a8f29c0d601d645f062932d3bed24671677b19b263634dc44467
   transformer/paragraph_transformer.rb:
     iso: 0e043413984eba8b0b7c8c67e299cc8abeefe1814a6a30eef683be22fc9657a7
-    oiml: 0b68929d89c5ce8c6c18e76b98470a8224f5c0b474d5193d7c5d8d92a98f16cb
+    oiml: 18fcc850974aa8b8328a7240296bde9c0f3788f786c3025c4aacacbdbf66cb7d
   transformer/provision_index.rb:
     iso: 7bee866ce428b1c47222b364d308ac8486c41dcb8ccd66079faba90c1b0a9036
   transformer/quote_transformer.rb:
@@ -159,7 +159,7 @@ files:
     oiml: f9242a0888ef8ff19c79444280b437b8314ef074775ebdd1cbbc1db4f2935860
   transformer/table_transformer.rb:
     iso: 69983d0bd4d76c0beac2d229672ec7b3ab74a895b25dfbcc0baef4c322b6b4f2
-    oiml: 3d701643db560356db1dc5f324a4a96c8e2c1195bc79107c097239a21cd2e9bb
+    oiml: 8f1cc5d0e062d46198d406ab093624dd8124e210738680071d1bcf8d87116dc7
   transformer/term_transformer.rb:
     iso: 5ecf786a0aba40e5d48f7743b725bdf9b0be23e1e80998a9cb888ca9f3b96142
     oiml: e49b7117ad950360a366ff58d2752e025ab3f50938c04cc0a813efa46bc9d3bc
