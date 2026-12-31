@@ -21,6 +21,8 @@ gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml",
 gem "lutaml", "~> 0.12.0"
 
 group :development do
+  # Spec-only: the spec suite reads XML with Nokogiri; lib/ runs on Moxml.
+  gem "nokogiri"
   gem "pry"
   gem "rake"
   gem "rspec"
