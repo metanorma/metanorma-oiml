@@ -11,6 +11,10 @@ gemspec
 gem "metanorma", github: "metanorma/metanorma", branch: "feat/mxg-stack"
 gem "metanorma-iso", github: "metanorma/metanorma-iso",
     branch: "feat/mxg-stack"
+# The released 0.7.x plugin resolves its legacy LutaML 0.8 line
+# (lutaml-model 0.8), which shadows this stack's lutaml 0.12.
+gem "metanorma-plugin-lutaml", github: "metanorma/metanorma-plugin-lutaml",
+                               branch: "main"
 # 0.8.213 drops the element_order of plan-hydrated content-bearing
 # models (an STS xref loses its text): held at the last good release
 # until lutaml-model#1369 ships.
