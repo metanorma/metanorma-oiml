@@ -189,14 +189,18 @@ module Metanorma
             elsif term_source?(child)
               sources << term_concept_source(child, at)
             elsif child.is_a?(CORE::ParagraphBlock)
-              macro, name = term_designation_macro(child)
-              if macro == "domain"
-                domain = name
-              elsif Terminology::DESIGNATION_STATUSES.key?(macro)
-                designations << [Terminology::DESIGNATION_STATUSES[macro], name]
-              else
+              macros = term_designation_macros(child)
+              if macros.empty?
                 verbal ||= new_verbal_definition
                 append(verbal, "p", paragraph(child, "#{at}/p", authored: false))
+              else
+                macros.each do |macro, name|
+                  if macro == "domain"
+                    domain = name
+                  elsif Terminology::DESIGNATION_STATUSES.key?(macro)
+                    designations << [Terminology::DESIGNATION_STATUSES[macro], name]
+                  end
+                end
               end
             elsif definition_block?(child)
               verbal ||= new_verbal_definition
