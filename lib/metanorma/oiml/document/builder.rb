@@ -55,7 +55,12 @@ module Metanorma
           Array(node.children).each_with_index do |child, index|
             next if comment?(child)
 
-            if child.is_a?(CORE::Bibliography)
+            if child.is_a?(CORE::BibliographyEntry) &&
+                section.is_a?(
+                  ::Metanorma::Standoc::Document::Sections::StandardReferencesSection,
+                )
+              append(section, "bibitem", resolve_entry(child))
+            elsif child.is_a?(CORE::Bibliography)
               add_references(@root, child,
                              normative: normative_references?(child))
             elsif child.is_a?(CORE::SectionElement)
